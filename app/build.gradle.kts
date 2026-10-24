@@ -1,5 +1,12 @@
 import java.util.Properties
 
+// AdMob ID. 디버그 빌드는 항상 구글 테스트 ID (테스트 중 실제 광고를 누르면 계정이 정지될 수 있음),
+// 출시 빌드는 실제 ID. 냉장고 알리미용 앱·배너 단위를 AdMob에서 만든 뒤 아래 두 줄에 넣을 것.
+val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
+val admobTestBannerId = "ca-app-pub-3940256099942544/9214589741"
+val admobReleaseAppId = ""      // 예: ca-app-pub-7221134732423996~xxxxxxxxxx
+val admobReleaseBannerId = ""   // 예: ca-app-pub-7221134732423996/xxxxxxxxxx
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -27,7 +34,14 @@ android {
     }
 
     buildTypes {
+        debug {
+            manifestPlaceholders["admobAppId"] = admobTestAppId
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"$admobTestBannerId\"")
+        }
         release {
+            // 실제 ID를 넣기 전까지는 테스트 ID로 빌드된다 (Play 업로드용 bundleRelease는 아래 검사에서 막음)
+            manifestPlaceholders["admobAppId"] = admobReleaseAppId.ifBlank { admobTestAppId }
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"${admobReleaseBannerId.ifBlank { admobTestBannerId }}\"")
             // 코드 축소·난독화 + 안 쓰는 리소스 제거. 추가 규칙은 src/main/keepRules/rules.keep
             isMinifyEnabled = true
             isShrinkResources = true
@@ -97,4 +111,14 @@ dependencies {
     androidTestImplementation("androidx.room:room-testing:$roomVersion")
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+}
+
+// Play에 올릴 AAB(bundleRelease)를 테스트 광고 ID로 만들지 않도록 막는다
+val releaseAdIdsReady = admobReleaseAppId.isNotBlank() && admobReleaseBannerId.isNotBlank()
+tasks.configureEach {
+    if (name == "bundleRelease") {
+        doFirst {
+            check(releaseAdIdsReady) { "app/build.gradle.kts 맨 위 admobReleaseAppId / admobReleaseBannerId 에 실제 AdMob ID를 넣어 주세요." }
+        }
+    }
 }

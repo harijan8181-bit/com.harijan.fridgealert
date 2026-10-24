@@ -54,7 +54,7 @@ fun rememberExpiryDateScanner(onBusy: (Boolean) -> Unit, onResult: (Long?) -> Un
             onBusy(false)
             val date = text?.let { ExpiryDateParser.parse(it) }
             if (date == null) {
-                Toast.makeText(context, "날짜를 찾지 못했어요. 소비기한 글자가 크게 나오게 다시 찍어 주세요.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, t("날짜를 찾지 못했어요. 소비기한 글자가 크게 나오게 다시 찍어 주세요."), Toast.LENGTH_LONG).show()
             }
             onResult(date)
         }
@@ -67,12 +67,12 @@ fun rememberExpiryDateScanner(onBusy: (Boolean) -> Unit, onResult: (Long?) -> Un
             photoUri = uri
             takePicture.launch(uri)
         } catch (e: Exception) {
-            Toast.makeText(context, "카메라 준비 실패: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, t("카메라 준비 실패: %1\$s", e.message), Toast.LENGTH_SHORT).show()
         }
     }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) launchCamera() else Toast.makeText(context, "카메라 권한이 필요합니다.", Toast.LENGTH_SHORT).show()
+        if (granted) launchCamera() else Toast.makeText(context, t("카메라 권한이 필요합니다."), Toast.LENGTH_SHORT).show()
     }
 
     return {
@@ -106,6 +106,6 @@ fun scanBarcode(context: Context, onResult: (String) -> Unit) {
     GmsBarcodeScanning.getClient(context, options).startScan()
         .addOnSuccessListener { barcode -> barcode.rawValue?.let(onResult) }
         .addOnFailureListener {
-            Toast.makeText(context, "바코드 스캐너를 열 수 없습니다. 잠시 후 다시 시도해 주세요.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, t("바코드 스캐너를 열 수 없습니다. 잠시 후 다시 시도해 주세요."), Toast.LENGTH_SHORT).show()
         }
 }

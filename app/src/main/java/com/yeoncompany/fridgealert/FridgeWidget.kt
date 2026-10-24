@@ -40,12 +40,12 @@ class FridgeWidget : AppWidgetProvider() {
         private suspend fun render(context: Context, manager: AppWidgetManager, ids: IntArray) {
             val foods = AppDatabase.getDatabase(context).foodDao().getActiveFoodsOnce()
             val urgent = foods.count { calculateDDay(it.expiryDate) <= 3 }
-            val title = if (urgent > 0) "🧊 임박 ${urgent}개 · 보관 ${foods.size}개" else "🧊 보관 ${foods.size}개 · 모두 여유"
+            val title = if (urgent > 0) t("🧊 임박 %1\$s개 · 보관 %2\$s개", urgent, foods.size) else t("🧊 보관 %1\$s개 · 모두 여유", foods.size)
             val body = if (foods.isEmpty()) {
-                "냉장고가 비어 있어요.\n눌러서 식재료를 등록하세요."
+                t("냉장고가 비어 있어요.\n눌러서 식재료를 등록하세요.")
             } else {
                 foods.take(MAX_LINES).joinToString("\n") { "${ExpiryCheckWorker.dDayLabel(it.expiryDate).padEnd(5)}  ${it.name}" } +
-                        if (foods.size > MAX_LINES) "\n외 ${foods.size - MAX_LINES}개" else ""
+                        if (foods.size > MAX_LINES) t("\n외 %1\$s개", foods.size - MAX_LINES) else ""
             }
 
             val open = PendingIntent.getActivity(

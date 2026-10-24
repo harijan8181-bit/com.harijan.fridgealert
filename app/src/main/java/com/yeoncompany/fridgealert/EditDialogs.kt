@@ -83,9 +83,9 @@ fun ScanConfirmDialog(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         title = {
             Column {
-                Text("영수증 품목 분석 완료", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                Text(t("영수증 품목 분석 완료"), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 Text(
-                    "결제일: ${formatDate(purchaseDateMillis)} (항목 터치 시 수정 가능)",
+                    t("결제일: %1\$s (항목 터치 시 수정 가능)", formatDate(purchaseDateMillis)),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -118,7 +118,7 @@ fun ScanConfirmDialog(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = if (isAllSelected) "전체 해제" else "전체 선택",
+                            text = if (isAllSelected) t("전체 해제") else t("전체 선택"),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -126,7 +126,7 @@ fun ScanConfirmDialog(
                     }
 
                     Text(
-                        text = "${selectedCount}/${currentItems.size}개 선택됨",
+                        text = t("%1\$s/%2\$s개 선택됨", selectedCount, currentItems.size),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.primary
@@ -156,7 +156,7 @@ fun ScanConfirmDialog(
                             ) {
                                 Checkbox(
                                     checked = item.isChecked,
-                                    modifier = Modifier.semantics { contentDescription = "${item.name} 넣기" },
+                                    modifier = Modifier.semantics { contentDescription = t("%1\$s 넣기", item.name) },
                                     onCheckedChange = { checked ->
                                         val index = currentItems.indexOf(item)
                                         if (index != -1) {
@@ -168,13 +168,15 @@ fun ScanConfirmDialog(
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Column {
                                     Text(
-                                        text = "${item.name} (${item.quantity}개)",
+                                        text = t("%1\$s (%2\$s개)", item.name, item.quantity),
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        text = "${item.storageType} • ${item.category} • ~${formatDate(calculateExpiryTimestamp(purchaseDateMillis, item.shelfDays)).substring(5)}까지" + (item.price?.let { " • ${formatWon(it)}" } ?: ""),
+                                        text = "${storageLabel(item.storageType)} • ${categoryName(item.category)} • " +
+                                                t("~%1\$s까지", formatShortDate(calculateExpiryTimestamp(purchaseDateMillis, item.shelfDays))) +
+                                                (item.price?.let { " • ${formatMoney(it)}" } ?: ""),
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.primary
                                     )
@@ -185,7 +187,7 @@ fun ScanConfirmDialog(
                                 onClick = { currentItems.remove(item) },
                                 modifier = Modifier.size(28.dp)
                             ) {
-                                Icon(Icons.Default.Delete, contentDescription = "${item.name} 목록에서 빼기", tint = Color(0xFFEF4444), modifier = Modifier.size(16.dp))
+                                Icon(Icons.Default.Delete, contentDescription = t("%1\$s 목록에서 빼기", item.name), tint = Color(0xFFEF4444), modifier = Modifier.size(16.dp))
                             }
                         }
                     }
@@ -203,10 +205,10 @@ fun ScanConfirmDialog(
                 enabled = selectedCount > 0,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
-                Text(if (selectedCount > 0) "선택한 ${selectedCount}개 넣기" else "식재료를 선택하세요", fontWeight = FontWeight.Bold)
+                Text(if (selectedCount > 0) t("선택한 %1\$s개 넣기", selectedCount) else t("식재료를 선택하세요"), fontWeight = FontWeight.Bold)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("취소", color = MaterialTheme.colorScheme.onSurfaceVariant) } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(t("취소"), color = MaterialTheme.colorScheme.onSurfaceVariant) } }
     )
 
     itemToEdit?.let { target ->
@@ -214,20 +216,20 @@ fun ScanConfirmDialog(
         var editStorage by remember { mutableStateOf(target.storageType) }
         var editDays by remember { mutableStateOf(target.shelfDays.toString()) }
         var editQty by remember { mutableStateOf(target.quantity.toString()) }
-        var editPrice by remember { mutableStateOf(target.price?.toString() ?: "") }
+        var editPrice by remember { mutableStateOf(moneyInputText(target.price)) }
 
         AlertDialog(
             onDismissRequest = { itemToEdit = null },
             properties = DialogProperties(usePlatformDefaultWidth = false),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            title = { Text("품목 세부 설정", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+            title = { Text(t("품목 세부 설정"), fontSize = 16.sp, fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedTextField(
                         value = editName,
                         onValueChange = { editName = it },
-                        label = { Text("품목명") },
+                        label = { Text(t("품목명")) },
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = MaterialTheme.colorScheme.onSurface,
@@ -237,7 +239,7 @@ fun ScanConfirmDialog(
                     OutlinedTextField(
                         value = editQty,
                         onValueChange = { editQty = it },
-                        label = { Text("수량") },
+                        label = { Text(t("수량")) },
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = MaterialTheme.colorScheme.onSurface,
@@ -246,10 +248,10 @@ fun ScanConfirmDialog(
                     )
                     OutlinedTextField(
                         value = editPrice,
-                        onValueChange = { editPrice = it.filter(Char::isDigit).take(7) },
-                        label = { Text("가격(원)") },
+                        onValueChange = { editPrice = it.filter { c -> c.isDigit() || c == '.' || c == ',' }.take(10) },
+                        label = { Text(t("가격 (%1\$s)", currencySymbol())) },
                         singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = MaterialTheme.colorScheme.onSurface,
                             unfocusedTextColor = MaterialTheme.colorScheme.onSurface
@@ -270,7 +272,7 @@ fun ScanConfirmDialog(
                                         editDays = ((editDays.toIntOrNull() ?: 7) + 60).toString()
                                     }
                                 },
-                                label = { Text(loc) }
+                                label = { Text(storageLabel(loc)) }
                             )
                         }
                     }
@@ -285,11 +287,11 @@ fun ScanConfirmDialog(
                             quantity = (editQty.toIntOrNull() ?: 1).coerceAtLeast(1),
                             shelfDays = editDays.toIntOrNull() ?: target.shelfDays,
                             storageType = editStorage,
-                            price = editPrice.toIntOrNull()?.takeIf { it > 0 }
+                            price = parseMoneyInput(editPrice)
                         )
                     }
                     itemToEdit = null
-                }) { Text("적용") }
+                }) { Text(t("적용")) }
             }
         )
     }
@@ -306,10 +308,10 @@ fun CategoryChips(selected: String, onSelect: (String) -> Unit) {
     // 예전 데이터에 목록 밖 분류가 있어도 선택된 채로 보이게 포함
     val options = if (selected in FOOD_CATEGORIES) FOOD_CATEGORIES else FOOD_CATEGORIES + selected
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("분류", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(t("분류"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             options.forEach { cat ->
-                FilterChip(selected = selected == cat, onClick = { onSelect(cat) }, label = { Text(cat, fontSize = 12.sp) })
+                FilterChip(selected = selected == cat, onClick = { onSelect(cat) }, label = { Text(categoryName(cat), fontSize = 12.sp) })
             }
         }
     }
@@ -321,26 +323,26 @@ fun DeleteConfirmDialog(item: FoodItem, onDismiss: () -> Unit, onConfirm: () -> 
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        title = { Text("[${item.name}] 삭제", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+        title = { Text(t("[%1\$s] 삭제", item.name), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
         text = {
             Text(
-                if (isArchived) "이 기록을 삭제할까요? 절약 리포트에서도 빠지며 되돌릴 수 없습니다."
-                else "냉장고에서 삭제할까요? 되돌릴 수 없습니다.\n다 먹었거나 버렸다면 체크 아이콘으로 정리하면 기록과 절약 리포트에 남습니다.",
+                if (isArchived) t("이 기록을 삭제할까요? 절약 리포트에서도 빠지며 되돌릴 수 없습니다.")
+                else t("냉장고에서 삭제할까요? 되돌릴 수 없습니다.\n다 먹었거나 버렸다면 체크 아이콘으로 정리하면 기록과 절약 리포트에 남습니다."),
                 fontSize = 14.sp,
                 lineHeight = 20.sp
             )
         },
         confirmButton = {
             Button(onClick = onConfirm, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444))) {
-                Text("삭제", fontWeight = FontWeight.Bold)
+                Text(t("삭제"), fontWeight = FontWeight.Bold)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("취소") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(t("취소")) } }
     )
 }
 
 @Composable
-fun RecipeRecommendationDialog(urgentFoods: List<FoodItem>, onDismiss: () -> Unit, onSearch: (String) -> Unit) {
+fun RecipeRecommendationDialog(urgentFoods: List<FoodItem>, onDismiss: () -> Unit, onSearch: (List<String>) -> Unit) {
     val selectedIngredients = remember { mutableStateListOf<String>().apply { addAll(urgentFoods.map { it.name }) } }
 
     AlertDialog(
@@ -348,15 +350,15 @@ fun RecipeRecommendationDialog(urgentFoods: List<FoodItem>, onDismiss: () -> Uni
         properties = DialogProperties(usePlatformDefaultWidth = false),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        title = { Text("🍳 냉장고 파먹기 요리 추천", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+        title = { Text(t("🍳 냉장고 파먹기 요리 추천"), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("임박한 식재료를 조합해 인기 레시피를 찾아보세요:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(t("임박한 식재료를 조합해 인기 레시피를 찾아보세요:"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 // 상단 레시피 아이콘은 임박 재료가 없어도 열 수 있다
                 if (urgentFoods.isEmpty()) {
                     Box(modifier = Modifier.fillMaxWidth().height(120.dp), contentAlignment = Alignment.Center) {
                         Text(
-                            "3일 안에 기한이 끝나는 재료가 없어요.\n(이미 기한이 지난 재료는 추천에서 빠집니다)",
+                            t("3일 안에 기한이 끝나는 재료가 없어요.\n(이미 기한이 지난 재료는 추천에서 빠집니다)"),
                             fontSize = 13.sp,
                             lineHeight = 19.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -393,17 +395,16 @@ fun RecipeRecommendationDialog(urgentFoods: List<FoodItem>, onDismiss: () -> Uni
         confirmButton = {
             Button(
                 onClick = {
-                    val query = selectedIngredients.joinToString(" ") + " 요리 레시피"
-                    onSearch(query)
+                    onSearch(selectedIngredients.toList())
                 },
-                // 재료를 모두 해제하면 " 요리 레시피"라는 빈 검색이 나가던 문제
+                // 재료를 모두 해제하면 재료 없는 빈 검색이 나가던 문제
                 enabled = selectedIngredients.isNotEmpty(),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
-                Text("만개의레시피 검색", fontWeight = FontWeight.Bold)
+                Text(t("레시피 검색"), fontWeight = FontWeight.Bold)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("닫기") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(t("닫기")) } }
     )
 }
 
@@ -433,10 +434,10 @@ fun SettingsDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        title = { Text("환경설정 & 데이터 관리", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+        title = { Text(t("환경설정 & 데이터 관리"), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text("매일 푸시 알림 수신 시간 설정", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(t("매일 푸시 알림 수신 시간 설정"), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -446,7 +447,7 @@ fun SettingsDialog(
                         value = hourText,
                         onValueChange = { hourText = it.filter(Char::isDigit).take(2) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        label = { Text("시 (0~23)") },
+                        label = { Text(t("시 (0~23)")) },
                         modifier = Modifier.weight(1f),
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
@@ -458,7 +459,7 @@ fun SettingsDialog(
                         value = minuteText,
                         onValueChange = { minuteText = it.filter(Char::isDigit).take(2) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        label = { Text("분 (0~59)") },
+                        label = { Text(t("분 (0~59)")) },
                         modifier = Modifier.weight(1f),
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
@@ -473,7 +474,7 @@ fun SettingsDialog(
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
                 ) {
-                    Text("🔔 지금 알림 테스트 전송", color = MaterialTheme.colorScheme.onSurface)
+                    Text(t("🔔 지금 알림 테스트 전송"), color = MaterialTheme.colorScheme.onSurface)
                 }
 
                 if (exactAlarmAllowed == false) {
@@ -487,21 +488,21 @@ fun SettingsDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("⏰ 정확한 시각 알림 꺼짐", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                Text(t("⏰ 정확한 시각 알림 꺼짐"), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                 Text(
-                                    "지금은 휴대폰 절전 때문에 설정 시각보다 최대 1시간 정도 늦게 올 수 있어요.",
+                                    t("지금은 휴대폰 절전 때문에 설정 시각보다 최대 1시간 정도 늦게 올 수 있어요."),
                                     fontSize = 11.sp,
                                     lineHeight = 15.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            TextButton(onClick = onRequestExactAlarm) { Text("허용하기") }
+                            TextButton(onClick = onRequestExactAlarm) { Text(t("허용하기")) }
                         }
                     }
                 }
 
                 Spacer(modifier = Modifier.height(4.dp))
-                Text("데이터 백업 및 복원 (CSV)", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(t("데이터 백업 및 복원 (CSV)"), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
 
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Button(
@@ -509,20 +510,20 @@ fun SettingsDialog(
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                     ) {
-                        Text("CSV 백업")
+                        Text(t("CSV 백업"))
                     }
                     Button(
                         onClick = onImportCsv,
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
                     ) {
-                        Text("CSV 복원", color = MaterialTheme.colorScheme.onSurface)
+                        Text(t("CSV 복원"), color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
 
                 if (onPrivacyOptions != null) {
                     TextButton(onClick = onPrivacyOptions, modifier = Modifier.fillMaxWidth()) {
-                        Text("광고 개인정보 설정 변경")
+                        Text(t("광고 개인정보 설정 변경"))
                     }
                 }
             }
@@ -531,8 +532,8 @@ fun SettingsDialog(
             Button(onClick = {
                 onSaveAlertTime(hour, minute)
                 onDismiss()
-            }) { Text("저장 완료") }
+            }) { Text(t("저장 완료")) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("닫기") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(t("닫기")) } }
     )
 }

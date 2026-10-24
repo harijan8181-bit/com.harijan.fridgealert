@@ -72,7 +72,7 @@ private fun SubScreenTopBar(title: String, subtitle: String?, onBack: () -> Unit
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "뒤로", tint = MaterialTheme.colorScheme.onSurface)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = t("뒤로"), tint = MaterialTheme.colorScheme.onSurface)
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -84,18 +84,21 @@ private fun SubScreenTopBar(title: String, subtitle: String?, onBack: () -> Unit
     }
 }
 
-private fun categoryLabel(category: String) = when (category) {
-    "유제품" -> "🥛 유제품"
-    "육류" -> "🥩 육류"
-    "신선식품" -> "🥚 신선식품"
-    "채소" -> "🥬 채소"
-    "과일" -> "🍎 과일"
-    "수산물" -> "🐟 수산물"
-    "냉동식품" -> "🥟 냉동식품"
-    "가공식품" -> "🍱 가공식품"
-    "베이커리" -> "🍞 베이커리"
-    "반찬" -> "🥢 반찬"
-    else -> "📦 $category"
+private fun categoryLabel(category: String): String {
+    val emoji = when (category) {
+        "유제품" -> "🥛"
+        "육류" -> "🥩"
+        "신선식품" -> "🥚"
+        "채소" -> "🥬"
+        "과일" -> "🍎"
+        "수산물" -> "🐟"
+        "냉동식품" -> "🥟"
+        "가공식품" -> "🍱"
+        "베이커리" -> "🍞"
+        "반찬" -> "🥢"
+        else -> "📦"
+    }
+    return "$emoji ${categoryName(category)}"
 }
 
 // ==========================================
@@ -150,14 +153,14 @@ fun StoredFoodsScreen(
             .padding(bottom = contentPadding.calculateBottomPadding())
     ) {
         SubScreenTopBar(
-            title = "냉장고 속 식재료",
-            subtitle = "보관 중 ${activeFoods.size}개",
+            title = t("냉장고 속 식재료"),
+            subtitle = t("보관 중 %1\$s개", activeFoods.size),
             onBack = onBack
         ) {
             TextButton(onClick = onOpenArchive) {
                 Icon(Icons.Default.History, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.size(4.dp))
-                Text("기록")
+                Text(t("기록"))
             }
         }
 
@@ -171,11 +174,11 @@ fun StoredFoodsScreen(
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                placeholder = { Text("이름으로 찾기 (예: 우유)") },
+                placeholder = { Text(t("이름으로 찾기 (예: 우유)")) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }) { Icon(Icons.Default.Close, contentDescription = "검색어 지우기") }
+                        IconButton(onClick = { query = "" }) { Icon(Icons.Default.Close, contentDescription = t("검색어 지우기")) }
                     }
                 },
                 singleLine = true,
@@ -193,11 +196,11 @@ fun StoredFoodsScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 listOf("전체", "냉장", "냉동", "실온").forEach { s ->
-                    FilterChip(selected = storageFilter == s, onClick = { storageFilter = s }, label = { Text(s) })
+                    FilterChip(selected = storageFilter == s, onClick = { storageFilter = s }, label = { Text(storageLabel(s)) })
                 }
                 Spacer(modifier = Modifier.size(8.dp))
                 listOf("기한순", "등록순", "이름순").forEach { mode ->
-                    FilterChip(selected = sortMode == mode, onClick = { sortMode = mode }, label = { Text(mode, fontSize = 12.sp) })
+                    FilterChip(selected = sortMode == mode, onClick = { sortMode = mode }, label = { Text(sortLabel(mode), fontSize = 12.sp) })
                 }
             }
         }
@@ -205,7 +208,7 @@ fun StoredFoodsScreen(
         if (filtered.isEmpty()) {
             Box(modifier = Modifier.fillMaxWidth().padding(top = 60.dp), contentAlignment = Alignment.Center) {
                 Text(
-                    if (searching) "'$query'에 해당하는 식재료가 없어요" else "보관 중인 식재료가 없어요",
+                    if (searching) t("'%1\$s'에 해당하는 식재료가 없어요", query) else t("보관 중인 식재료가 없어요"),
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -216,14 +219,14 @@ fun StoredFoodsScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    "${filtered.size}개",
+                    t("%1\$s개", filtered.size),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f).padding(start = 8.dp)
                 )
                 if (!searching) {
                     TextButton(onClick = { if (collapsed.isEmpty()) collapsed.addAll(grouped.keys) else collapsed.clear() }) {
-                        Text(if (collapsed.isEmpty()) "모두 접기" else "모두 펼치기", fontSize = 12.sp)
+                        Text(if (collapsed.isEmpty()) t("모두 접기") else t("모두 펼치기"), fontSize = 12.sp)
                     }
                 }
             }
@@ -252,7 +255,7 @@ fun StoredFoodsScreen(
                                 modifier = Modifier.weight(1f)
                             )
                             Text(
-                                "${list.size}개 " + if (isCollapsed) "▸" else "▾",
+                                t("%1\$s개 ", list.size) + if (isCollapsed) "▸" else "▾",
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -301,11 +304,11 @@ fun ShoppingScreen(
             .padding(bottom = contentPadding.calculateBottomPadding())
     ) {
         SubScreenTopBar(
-            title = "장보기 목록",
-            subtitle = "살 것 ${items.size - checkedCount}개 · 담은 것 ${checkedCount}개",
+            title = t("장보기 목록"),
+            subtitle = t("살 것 %1\$s개 · 담은 것 %2\$s개", items.size - checkedCount, checkedCount),
             onBack = onBack
         ) {
-            if (checkedCount > 0) TextButton(onClick = onClearChecked) { Text("담은 것 지우기") }
+            if (checkedCount > 0) TextButton(onClick = onClearChecked) { Text(t("담은 것 지우기")) }
         }
         Column(
             modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = 640.dp).padding(horizontal = 16.dp),
@@ -314,7 +317,7 @@ fun ShoppingScreen(
                 OutlinedTextField(
                     value = input,
                     onValueChange = { input = it },
-                    placeholder = { Text("살 것 입력 (예: 우유)") },
+                    placeholder = { Text(t("살 것 입력 (예: 우유)")) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { submit() }),
@@ -324,13 +327,13 @@ fun ShoppingScreen(
                         unfocusedTextColor = MaterialTheme.colorScheme.onSurface
                     )
                 )
-                Button(onClick = { submit() }, enabled = input.isNotBlank()) { Text("추가") }
+                Button(onClick = { submit() }, enabled = input.isNotBlank()) { Text(t("추가")) }
             }
         }
         if (items.isEmpty()) {
             Box(modifier = Modifier.fillMaxWidth().padding(top = 60.dp, start = 24.dp, end = 24.dp), contentAlignment = Alignment.Center) {
                 Text(
-                    "비어 있어요.\n식재료를 정리할 때 '장보기 목록에 추가'를 체크해도 돼요.",
+                    t("비어 있어요.\n식재료를 정리할 때 '장보기 목록에 추가'를 체크해도 돼요."),
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -361,7 +364,7 @@ fun ShoppingScreen(
                             textDecoration = if (s.checked) TextDecoration.LineThrough else TextDecoration.None
                         )
                         IconButton(onClick = { onDelete(s) }) {
-                            Icon(Icons.Default.Close, contentDescription = "${s.name} 목록에서 빼기", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(Icons.Default.Close, contentDescription = t("%1\$s 목록에서 빼기", s.name), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }

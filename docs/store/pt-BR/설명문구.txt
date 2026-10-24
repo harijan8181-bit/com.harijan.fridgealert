@@ -1,0 +1,38 @@
+﻿앱 이름 (30자 이내, 26자)
+Alerta Geladeira: Validade
+
+짧은 설명 (80자 이내, 70자)
+Escaneie o cupom do mercado e receba um aviso antes de vencer. Grátis.
+
+자세한 설명 (1382자)
+
+Pare de jogar fora comida esquecida na geladeira.
+Escaneie o cupom fiscal do mercado para adicionar itens e preços de uma vez, e receba um aviso antes de vencer.
+
+■ Grátis e sem cadastro
+· Sem conta e sem login. Tudo fica salvo no seu celular.
+· Leitura de cupom, código de barras e validade da embalagem é tudo grátis, sem assinatura.
+
+■ Adicione alimentos em segundos
+· Escanear cupom: lê os itens e preços do cupom de uma vez.
+· Código de barras: aponte para o código e preenchemos o nome e uma data sugerida.
+· Validade da embalagem: fotografe a validade para registrar o dia exato.
+· Manual: digite só o nome e sugerimos onde guardar e a data. Suas alterações ficam salvas.
+
+■ Registre direto da notificação
+· Você recebe um aviso de cada item um dia antes e no dia do vencimento.
+· Toque em "Consumido", "Descartado" ou "Lembrar amanhã" sem abrir o app.
+· Tocou sem querer? Desfaça na hora.
+
+■ Veja quanto dinheiro vai para o lixo
+· Relatório mensal do que você consumiu e descartou, com preços reais
+· Busca de receitas com itens que vão vencer
+
+■ E mais
+· Abriu? A data muda para "N dias após abrir"
+· Lista de compras e soma de itens repetidos
+· Widget na tela inicial, tema escuro e letra grande
+· Backup e restauração em CSV
+
+※ A data sugerida é uma estimativa. Confira sempre a validade na embalagem.
+※ Anúncios são exibidos na parte de baixo para manter o app gratuito.

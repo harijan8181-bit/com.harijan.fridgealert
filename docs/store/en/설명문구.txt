@@ -1,0 +1,38 @@
+﻿앱 이름 (30자 이내, 28자)
+Fridge Alert: Expiry Tracker
+
+짧은 설명 (80자 이내, 72자)
+Snap a receipt to add groceries. Get reminded before food expires. Free.
+
+자세한 설명 (1334자)
+
+Stop throwing away forgotten food.
+Snap your grocery receipt to add items and prices at once, and get reminded before anything expires.
+
+■ Free, no sign-up
+· No account, no login. Everything stays on your phone.
+· Receipt scanning, barcodes and package date reading are all free — no subscription.
+
+■ Add food in seconds
+· Scan a receipt: reads items and prices from your grocery receipt at once.
+· Barcode: point at a barcode to fill in the name and a suggested date.
+· Package date: snap the "use by" or "best before" date for the exact day.
+· Manual: just type a name and get a suggested storage place and date. Your edits are remembered.
+
+■ Clear it right from the notification
+· Get a reminder for each item the day before and on the day it expires.
+· Tap "Eaten", "Thrown out" or "Remind tomorrow" without opening the app.
+· Tapped by mistake? Undo it instantly.
+
+■ See the money you waste
+· A monthly report of what you ate and threw out, in real prices
+· Recipe search using food that's about to expire
+
+■ And more
+· Opened something? The date adjusts to "N days after opening"
+· Shopping list and merging duplicate items
+· Home screen widget, dark theme and large text support
+· CSV backup and restore
+
+※ Suggested dates are estimates. Always check the date on the package.
+※ Ads are shown at the bottom to keep the app free.

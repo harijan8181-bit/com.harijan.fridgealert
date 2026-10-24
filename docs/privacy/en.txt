@@ -1,0 +1,128 @@
+Fridge Alert Privacy Policy
+
+Yeon Company ("we", "us") respects the privacy of everyone who uses Fridge Alert (the "app"). We follow Korea's Personal Information Protection Act, the Google Play Developer Program Policies, and the privacy laws of the countries where the app is offered. This policy applies only to the app (package name com.yeoncompany.fridgealert).
+
+■ At a glance
+· There is no sign-up or login, and we never ask for your name, phone number or email address.
+· The food items, dates, prices, shopping list and history you enter are stored only on your phone and are never sent to our servers. We do not run a server for this app.
+· Text recognition on receipt and package photos, and barcode scanning, happen on your phone. Photos are never uploaded.
+· Only when you look up a product by barcode, the barcode number is sent to a public food database.
+· To keep the app free, it shows ads from Google AdMob, and Google processes device information such as the advertising ID to do so.
+· We do not sell your personal information.
+
+
+1. Information we process and why
+
+a. Information processed and stored only on your phone (never sent to us)
+· Food names, categories, storage location, quantity, purchase/use-by/opened dates, prices and per-item alert settings: stored to track expiry dates, send reminders and build your waste report.
+· Your shopping list, eaten/thrown-out history, learned storage days per item, and barcodes you have registered with their product names
+· App settings such as the daily alert time
+· Home screen widget: shows the names of food that is about to expire on your home screen, processed only on your phone.
+
+b. Camera and photos
+· Receipt and package photos: camera permission is requested and used only when you tap "Scan a receipt" or "Package". The photo is kept briefly in the app's private temporary storage, used only for on-device text recognition (Google ML Kit), and deleted as soon as recognition finishes.
+· Gallery photos: only the one photo you pick is read for on-device text recognition. It is not copied, kept or sent anywhere.
+· Barcode scanning: uses the Google Play services barcode scanner screen; the barcode is recognized on your phone.
+· Google ML Kit and Google Play services may send anonymous diagnostic information, such as API usage statistics, to Google to improve the features and fix errors. This never includes your photos or the recognized text.
+
+c. Barcode product lookup (external public databases)
+When you scan a barcode to look up a product, only the barcode number is sent to the public databases below. No personal information such as your name is sent, though the operator can see your IP address as part of the connection.
+· Korean products: Food Safety Korea open API of the Ministry of Food and Drug Safety (Republic of Korea)
+· Other products: Open Food Facts (a public food database run by a non-profit association in France, https://world.openfoodfacts.org)
+Results are saved on your phone so they can be used offline next time.
+
+d. Recipe search
+Tapping "Search recipes" opens a recipe site in your phone's web browser using the ingredient names you selected (Korean: 10000recipe, other languages: Google Search). From there, that site's privacy policy applies.
+
+e. Backups (CSV file and device backup)
+· "CSV backup" creates a file in a location you choose. The app does not send that file anywhere.
+· If you have turned on your phone's backup (Google Account backup), Android may back up the app's data to your Google Account. Google handles this backup under its Android backup policy, and we cannot access it.
+
+f. Permissions and device features
+· Camera: receipt and package photos (see b)
+· Notifications: reminders for food that is about to expire. The "Eaten / Thrown out / Remind tomorrow" buttons in notifications are handled only on your phone.
+· Exact alarms and run at startup: used only to send the daily reminder at your chosen time and to reschedule it after the phone restarts.
+· Internet and network state: used only for ads and barcode product lookup. All other features work offline.
+· Advertising ID (AD_ID) and Android advertising features (Topics, Attribution and other Privacy Sandbox APIs): used by the Google ads SDK to show ads and measure their performance (section 2).
+
+
+2. Advertising (Google AdMob) — third-party processing and international transfer
+
+The app shows banner ads through AdMob by Google LLC and, in regions where consent is required (such as the EEA, the UK and some US states), asks for ad consent with Google's consent tool (UMP).
+· Information processed by Google: advertising ID (AD_ID), IP address, device information (model, OS version, language, etc.), ad impressions and clicks, and approximate location based on IP
+· Purposes: showing ads, personalized ads (where you consent or allow them), measuring ad performance and preventing fraud
+· International transfer: recipient Google LLC (USA) / countries: the USA and other countries where Google operates data centers / when and how: sent over the network when ads are loaded while you use the app / retention: under Google's policies / how to refuse: ad settings in section 5. If you refuse, all app features still work and ads may be non-personalized.
+· Google Privacy Policy: https://policies.google.com/privacy
+· How Google uses information from partner apps: https://policies.google.com/technologies/partner-sites
+
+Apart from the barcode lookup in section 1-c (barcode number only) and these ads, we do not share personal information with or outsource its processing to any third party.
+
+
+3. Retention and deletion
+· Information stored on your phone: deleted immediately when you delete it in the app, tap [Settings → Apps → Fridge Alert → Storage → Clear data], or uninstall the app. There is no copy on our servers.
+· Receipt and package photos: deleted as soon as text recognition finishes.
+· CSV backup files you create can be deleted by you at any time.
+· Inquiry emails: deleted without delay once handled, and kept no longer than one year.
+· Information processed by Google AdMob and the barcode database operators: kept for the periods set by their own policies.
+
+
+4. Your rights
+You can ask to access, correct or delete your personal information, to stop its processing, or to withdraw consent at any time. All app data is on your phone, so you can view, edit and delete it in the app yourself. For inquiry emails we have received, contact us below and we will respond without delay (within the period required by law). We will never treat you unfavorably for exercising your rights.
+
+
+5. Ad settings and opting out of personalized ads
+· In the app: change your ad consent at any time with "Change ad privacy settings" in Settings (shown in regions where consent is required).
+· Android: Settings → Security & privacy (or Google) → Privacy → Ads → "Delete advertising ID"
+· Android ad privacy (Privacy Sandbox): Settings → Security & privacy → Privacy → Ad privacy, where you can turn off ad topics and more (menu names vary by device).
+
+
+6. Children's privacy
+The app is not directed at children under 13 (or the age set by local law), and we do not knowingly collect children's personal information. If you learn that a child's information has reached us, please contact us and we will delete it immediately.
+
+
+7. Security
+· The app is designed so that no personal information is stored on our servers.
+· App data is kept in the app's private storage, which other apps cannot access.
+· Ad and barcode lookup traffic is encrypted (HTTPS).
+
+
+8. Contact
+· Business: Yeon Company
+· Privacy officer: Privacy Manager
+· Email: contact@yeoncompany.com
+· Website: https://www.yeoncompany.com
+
+
+9. Additional information by country or region
+
+a. United States (California and other states with privacy laws)
+· Categories collected in the past 12 months: identifiers (advertising ID, IP address), internet or network activity (ad impressions and clicks), and approximate location from IP. The source is your device, and this information is disclosed to Google for the advertising purposes in section 2.
+· We do not sell personal information for money. However, processing the advertising ID for personalized ads may count as "sharing" or "targeted advertising" under some state laws, and you can opt out at any time as described in section 5.
+· You have the right to know, to delete and correct, and to opt out of sale, sharing and targeted advertising, and you will not be discriminated against for exercising these rights. You may use an authorized agent. Contact us and we will respond within 45 days.
+· We do not knowingly sell or share the personal information of consumers under 16.
+
+b. European Economic Area, United Kingdom and Switzerland
+· Legal bases: consent (the consent form shown when the app starts) for personalized ads and certain ad identifiers; legitimate interests for non-personalized ads and fraud prevention; your request for barcode lookups and replies to inquiries.
+· You have the rights of access, rectification, erasure, restriction, objection, portability and withdrawal of consent, and you may complain to the supervisory authority in your country.
+
+c. Brazil (LGPD)
+· Controller: Yeon Company, contact@yeoncompany.com
+· Legal bases: consent (personalized ads), legitimate interests (app features and non-personalized ads), and processing at your request (barcode lookups, replies to inquiries)
+· You may request confirmation of processing, access, correction, anonymization, blocking or deletion, portability, information about who data is shared with, information about the consequences of refusing consent, and withdrawal of consent, and you may complain to the National Data Protection Authority (ANPD).
+· Ad information may be transferred outside Brazil through Google, and barcode numbers through Open Food Facts.
+
+d. Mexico
+· Responsible party: Yeon Company, contact@yeoncompany.com
+· You have ARCO rights (access, rectification, cancellation, opposition) and may withdraw consent. Email us your name (or an alias) and your request, and we will reply within the period set by law. You may also file a complaint with the Mexican data protection authority.
+
+e. India (Digital Personal Data Protection Act, 2023)
+· Data Fiduciary: Yeon Company
+· You may request a summary of processing, correction and erasure, grievance redressal, and nomination of a representative.
+· Grievance officer: Privacy Manager, contact@yeoncompany.com. If you are not satisfied with the outcome, you may complain to the Data Protection Board of India.
+
+
+10. Changes to this policy
+If this policy changes, we will announce it on this page and in app update notes at least 7 days before it takes effect (30 days for significant changes that are unfavorable to you).
+
+Published: October 24, 2026
+Effective: October 24, 2026

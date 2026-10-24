@@ -74,18 +74,18 @@ fun ArchivedRecordsDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("📜 기록", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-                    Text("소비 및 폐기된 식품 내역 (총 ${archivedFoods.size}건)", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(t("📜 기록"), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                    Text(t("소비 및 폐기된 식품 내역 (총 %1\$s건)", archivedFoods.size), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 IconButton(onClick = onDismiss, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.Default.Close, contentDescription = "닫기", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(Icons.Default.Close, contentDescription = t("닫기"), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         },
         text = {
             if (archivedFoods.isEmpty()) {
                 Box(modifier = Modifier.fillMaxWidth().height(220.dp), contentAlignment = Alignment.Center) {
-                    Text("완료된 기록이 없습니다.", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(t("완료된 기록이 없습니다."), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             } else {
                 LazyColumn(
@@ -97,7 +97,7 @@ fun ArchivedRecordsDialog(
                     items(archivedFoods, key = { it.id }) { food ->
                         val isConsumed = food.status == "CONSUMED"
                         val tagColor = if (isConsumed) Color(0xFF10B981) else Color(0xFFEF4444)
-                        val tagText = if (isConsumed) "맛있게 소비 😋" else "폐기 🗑️"
+                        val tagText = if (isConsumed) t("맛있게 소비 😋") else t("폐기 🗑️")
 
                         Surface(
                             shape = RoundedCornerShape(12.dp),
@@ -116,8 +116,8 @@ fun ArchivedRecordsDialog(
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        text = "${food.quantity}개 · 기한 ${formatDate(food.expiryDate)}" +
-                                                (food.closedDate?.let { " · 정리 ${formatDate(it)}" } ?: ""),
+                                        text = t("%1\$s개 · 기한 %2\$s", food.quantity, formatDate(food.expiryDate)) +
+                                                (food.closedDate?.let { t(" · 정리 %1\$s", formatDate(it)) } ?: ""),
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -131,9 +131,9 @@ fun ArchivedRecordsDialog(
                                     }
                                 }
                                 // 잘못 정리했을 때 냉장고로 되돌리기
-                                TextButton(onClick = { onRestore(food) }) { Text("되돌리기", fontSize = 13.sp) }
+                                TextButton(onClick = { onRestore(food) }) { Text(t("되돌리기"), fontSize = 13.sp) }
                                 IconButton(onClick = { onDelete(food) }, modifier = Modifier.size(40.dp)) {
-                                    Icon(Icons.Default.Delete, contentDescription = "${food.name} 기록 삭제", tint = Color(0xFFEF4444).copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
+                                    Icon(Icons.Default.Delete, contentDescription = t("%1\$s 기록 삭제", food.name), tint = Color(0xFFEF4444).copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
                                 }
                             }
                         }
@@ -143,7 +143,7 @@ fun ArchivedRecordsDialog(
         },
         confirmButton = {
             Button(onClick = onDismiss, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)) {
-                Text("닫기")
+                Text(t("닫기"))
             }
         }
     )

@@ -66,7 +66,7 @@ fun UrgentFoodsSection(
         Column {
             if (soon.isEmpty()) {
                 Text(
-                    text = "✨ 3일 안에 기한이 끝나는 식재료가 없어요",
+                    text = t("✨ 3일 안에 기한이 끝나는 식재료가 없어요"),
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 18.dp)
@@ -83,7 +83,7 @@ fun UrgentFoodsSection(
                         onClick = { showAllSoon = !showAllSoon },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(if (showAllSoon) "접기" else "${soon.size - SOON_PREVIEW_COUNT}개 더 보기")
+                        Text(if (showAllSoon) t("접기") else t("%1\$s개 더 보기", soon.size - SOON_PREVIEW_COUNT))
                     }
                 }
             }
@@ -100,13 +100,13 @@ fun UrgentFoodsSection(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "🗑️ 기한 지난 식재료 ${expired.size}개 " + if (showExpired) "▾" else "▸",
+                            text = t("🗑️ 기한 지난 식재료 %1\$s개 ", expired.size) + if (showExpired) "▾" else "▸",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = RED
                         )
                         Text(
-                            text = expired.take(3).joinToString(", ") { it.name } + if (expired.size > 3) " 외" else "",
+                            text = expired.take(3).joinToString(", ") { it.name } + if (expired.size > 3) t(" 외") else "",
                             fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -114,7 +114,7 @@ fun UrgentFoodsSection(
                         )
                     }
                     TextButton(onClick = { confirmWaste = true }) {
-                        Text("한번에 정리", color = RED, fontWeight = FontWeight.SemiBold)
+                        Text(t("한번에 정리"), color = RED, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 if (showExpired) {
@@ -131,11 +131,11 @@ fun UrgentFoodsSection(
         AlertDialog(
             onDismissRequest = { confirmWaste = false },
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            title = { Text("기한 지난 ${expired.size}개 정리", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+            title = { Text(t("기한 지난 %1\$s개 정리", expired.size), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "모두 '버렸어요'로 기록하고 목록에서 뺍니다. 먹은 품목이 있다면 줄을 펼쳐 하나씩 정리해 주세요.\n\n" +
-                            expired.take(6).joinToString(", ") { it.name } + if (expired.size > 6) " 외 ${expired.size - 6}개" else "",
+                    t("모두 '버렸어요'로 기록하고 목록에서 뺍니다. 먹은 품목이 있다면 줄을 펼쳐 하나씩 정리해 주세요.\n\n") +
+                            expired.take(6).joinToString(", ") { it.name } + if (expired.size > 6) t(" 외 %1\$s개", expired.size - 6) else "",
                     fontSize = 14.sp,
                     lineHeight = 20.sp
                 )
@@ -144,9 +144,9 @@ fun UrgentFoodsSection(
                 Button(
                     onClick = { onWasteAllExpired(expired); confirmWaste = false },
                     colors = ButtonDefaults.buttonColors(containerColor = RED)
-                ) { Text("모두 버렸어요", fontWeight = FontWeight.Bold) }
+                ) { Text(t("모두 버렸어요"), fontWeight = FontWeight.Bold) }
             },
-            dismissButton = { TextButton(onClick = { confirmWaste = false }) { Text("취소") } }
+            dismissButton = { TextButton(onClick = { confirmWaste = false }) { Text(t("취소")) } }
         )
     }
 }
@@ -170,7 +170,7 @@ private fun CompactFoodRow(food: FoodItem, onClick: () -> Unit, onSettle: () -> 
     }
     val label = when {
         d < 0 -> "D+${-d}"
-        d == 0L -> "오늘"
+        d == 0L -> t("오늘")
         else -> "D-$d"
     }
     Row(
@@ -201,11 +201,12 @@ private fun CompactFoodRow(food: FoodItem, onClick: () -> Unit, onSettle: () -> 
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                buildString {
-                    append(food.storageType).append(" · ").append(food.quantity).append("개")
-                    if (food.openedDate != null) append(" · 개봉")
-                    append(" · ~").append(formatDate(food.expiryDate).substring(5))
-                },
+                listOfNotNull(
+                    storageLabel(food.storageType),
+                    t("%1\$s개", food.quantity),
+                    if (food.openedDate != null) t("개봉") else null,
+                    "~" + formatShortDate(food.expiryDate)
+                ).joinToString(" · "),
                 fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -216,7 +217,7 @@ private fun CompactFoodRow(food: FoodItem, onClick: () -> Unit, onSettle: () -> 
             onClick = onSettle,
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 4.dp)
         ) {
-            Text("정리", fontSize = 13.sp)
+            Text(t("정리"), fontSize = 13.sp)
         }
     }
 }

@@ -1,0 +1,38 @@
+﻿앱 이름 (30자 이내, 23자)
+Alerta Refri: Caducidad
+
+짧은 설명 (80자 이내, 71자)
+Escanea tu ticket del súper y te avisamos antes de que caduque. Gratis.
+
+자세한 설명 (1412자)
+
+Deja de tirar comida olvidada en el refri.
+Escanea el ticket del súper para agregar alimentos y precios de una vez, y te avisamos antes de que caduquen.
+
+■ Gratis y sin registro
+· Sin cuenta ni inicio de sesión. Todo se guarda en tu teléfono.
+· Escanear tickets, códigos de barras y fechas del empaque es gratis, sin suscripción.
+
+■ Agrega alimentos en segundos
+· Escanear ticket: lee los alimentos y precios del ticket de una vez.
+· Código de barras: apunta al código y llenamos el nombre y una fecha sugerida.
+· Fecha del empaque: toma foto de la fecha de caducidad para registrar el día exacto.
+· Manual: escribe solo el nombre y te sugerimos dónde guardarlo y la fecha. Recordamos tus cambios.
+
+■ Registra desde la notificación
+· Te avisamos de cada alimento un día antes y el día que vence.
+· Toca "Comido", "Tirado" o "Recordar mañana" sin abrir la app.
+· ¿Te equivocaste? Deshazlo al instante.
+
+■ Mira cuánto dinero desperdicias
+· Reporte mensual de lo que comiste y tiraste, con precios reales
+· Búsqueda de recetas con alimentos por vencer
+
+■ Y además
+· ¿Lo abriste? La fecha se ajusta a "N días después de abrir"
+· Lista del súper y suma de alimentos repetidos
+· Widget en la pantalla de inicio, tema oscuro y letra grande
+· Respaldo y restauración en CSV
+
+※ La fecha sugerida es aproximada. Revisa siempre la fecha del empaque.
+※ Se muestran anuncios en la parte inferior para que la app sea gratuita.

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Alerta Refri</string>
+    <string name="widget_description">Mira en tu pantalla de inicio los alimentos por vencer.</string>
+</resources>

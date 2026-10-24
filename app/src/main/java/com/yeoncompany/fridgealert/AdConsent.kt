@@ -33,13 +33,13 @@ object AdConsent {
             activity, params,
             {
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { error ->
-                    error?.let { Log.w(TAG, "동의 창 오류: ${it.message}") }
+                    error?.let { Log.w(TAG, t("동의 창 오류: %1\$s", it.message)) }
                     finish()
                 }
             },
             { error ->
                 // 네트워크 오류 등: 이전 동의 상태 기준으로 진행
-                Log.w(TAG, "동의 정보 갱신 실패: ${error.message}")
+                Log.w(TAG, t("동의 정보 갱신 실패: %1\$s", error.message))
                 finish()
             }
         )

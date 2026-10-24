@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Alerta Geladeira</string>
+    <string name="widget_description">Veja na tela inicial os alimentos que vão vencer.</string>
+</resources>

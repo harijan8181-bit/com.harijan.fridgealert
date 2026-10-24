@@ -71,10 +71,6 @@ import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Locale
 
-// 품목 1개당 평균 금액 (가격을 모르는 품목의 리포트 추정용)
-const val ESTIMATED_PRICE_PER_ITEM = 4500
-
-fun formatWon(won: Int): String = String.format(Locale.KOREA, "%,d원", won)
 
 @Composable
 private fun formFieldColors() = OutlinedTextFieldDefaults.colors(
@@ -90,6 +86,20 @@ private fun NumberField(value: String, onValueChange: (String) -> Unit, label: S
         label = { Text(label) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        modifier = modifier,
+        colors = formFieldColors()
+    )
+}
+
+// 가격 입력: 나라별 통화 기호를 보여 주고 소수점(3.99)도 받는다. 저장은 parseMoneyInput()으로 가장 작은 단위 정수.
+@Composable
+private fun MoneyField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = { v -> onValueChange(v.filter { it.isDigit() || it == '.' || it == ',' }.take(10)) },
+        label = { Text(t("가격 (%1\$s, 선택)", currencySymbol())) },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         modifier = modifier,
         colors = formFieldColors()
     )
@@ -116,9 +126,9 @@ fun pickerMillisToExpiry(utcMillis: Long): Long {
 fun dDayText(expiry: Long): String {
     val d = calculateDDay(expiry)
     return when {
-        d < 0 -> "${-d}일 지남"
-        d == 0L -> "오늘까지"
-        else -> "${d}일 남음"
+        d < 0 -> t("%1\$s일 지남", -d)
+        d == 0L -> t("오늘까지")
+        else -> t("%1\$s일 남음", d)
     }
 }
 
@@ -135,21 +145,21 @@ fun ExpiryDateField(
     val scan = rememberExpiryDateScanner(onBusy = { scanning = it }) { date -> date?.let { onChange(it, true) } }
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("소비기한", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(t("소비기한"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { showPicker = true }, modifier = Modifier.weight(1f)) {
                 Text("📅 ${formatDate(expiry)}  (${dDayText(expiry)})", fontSize = 14.sp, maxLines = 1)
             }
             OutlinedButton(onClick = scan, enabled = !scanning) {
                 if (scanning) CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
-                else Text("📷 포장지", fontSize = 13.sp)
+                else Text(t("📷 포장지"), fontSize = 13.sp)
             }
         }
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            listOf("3일" to 3, "1주" to 7, "2주" to 14, "1달" to 30, "3달" to 90).forEach { (label, days) ->
+            listOf(t("3일") to 3, t("1주") to 7, t("2주") to 14, t("1달") to 30, t("3달") to 90).forEach { (label, days) ->
                 FilterChip(
                     selected = false,
                     onClick = { onChange(calculateExpiryTimestamp(System.currentTimeMillis(), days), false) },
@@ -158,7 +168,10 @@ fun ExpiryDateField(
             }
         }
         if (scanned) {
-            Text("포장지에서 읽은 날짜예요. 맞는지 확인해 주세요.", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+            Text(t("포장지에서 읽은 날짜예요. 맞는지 확인해 주세요."), fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+        } else {
+            // 품목 이름으로 추정한 기한이라 음식 안전을 위해 포장지 확인을 권한다
+            Text(t("추천 기한은 참고용이에요. 포장지에 적힌 날짜를 확인하세요."), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 
@@ -170,9 +183,9 @@ fun ExpiryDateField(
                 TextButton(onClick = {
                     state.selectedDateMillis?.let { onChange(pickerMillisToExpiry(it), false) }
                     showPicker = false
-                }) { Text("확인") }
+                }) { Text(t("확인")) }
             },
-            dismissButton = { TextButton(onClick = { showPicker = false }) { Text("취소") } }
+            dismissButton = { TextButton(onClick = { showPicker = false }) { Text(t("취소")) } }
         ) {
             DatePicker(state = state)
         }
@@ -220,7 +233,7 @@ fun ManualAddDialog(
         if (!categoryTouched) category = default.category
         if (!storageTouched) storage = learned?.storageType ?: default.storageType
         if (!daysTouched) expiry = calculateExpiryTimestamp(System.currentTimeMillis(), learned?.shelfDays ?: default.days)
-        hint = if (learned != null) "지난번 등록한 값으로 채웠어요" else "품명으로 추천값을 채웠어요"
+        hint = if (learned != null) t("지난번 등록한 값으로 채웠어요") else t("품명으로 추천값을 채웠어요")
     }
 
     fun onBarcode(code: String) {
@@ -230,14 +243,14 @@ fun ManualAddDialog(
             barcodeLoading = false
             barcode = code
             if (product == null) {
-                hint = "처음 보는 바코드예요. 이름을 적어 두면 다음부터 자동으로 채워요"
-                Toast.makeText(context, "상품 정보를 찾지 못했어요. 이름을 직접 입력해 주세요.", Toast.LENGTH_SHORT).show()
+                hint = t("처음 보는 바코드예요. 이름을 적어 두면 다음부터 자동으로 채워요")
+                Toast.makeText(context, t("상품 정보를 찾지 못했어요. 이름을 직접 입력해 주세요."), Toast.LENGTH_SHORT).show()
             } else {
                 name = product.name
                 category = product.category
                 storage = product.storageType
                 if (!daysTouched) expiry = calculateExpiryTimestamp(System.currentTimeMillis(), product.shelfDays)
-                hint = "바코드로 채웠어요 ($code)"
+                hint = t("바코드로 채웠어요 (%1\$s)", code)
             }
         }
     }
@@ -251,7 +264,7 @@ fun ManualAddDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        title = { Text("식재료 직접 등록", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) },
+        title = { Text(t("식재료 직접 등록"), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -263,20 +276,20 @@ fun ManualAddDialog(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     if (barcodeLoading) CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
-                    else Text("▦ 바코드로 채우기")
+                    else Text(t("▦ 바코드로 채우기"))
                 }
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("식재료 이름 (예: 사과)") },
+                    label = { Text(t("식재료 이름 (예: 사과)")) },
                     supportingText = hint?.let { { Text(it, fontSize = 11.sp) } },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     colors = formFieldColors()
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    NumberField(qtyText, { qtyText = it }, "수량", Modifier.weight(1f), maxLength = 3)
-                    NumberField(priceText, { priceText = it }, "가격(원, 선택)", Modifier.weight(1.4f), maxLength = 7)
+                    NumberField(qtyText, { qtyText = it }, t("수량"), Modifier.weight(1f), maxLength = 3)
+                    MoneyField(priceText, { priceText = it }, Modifier.weight(1.4f))
                 }
                 ExpiryDateField(expiry = expiry, scanned = expiryScanned) { date, fromScan ->
                     expiry = date
@@ -285,7 +298,7 @@ fun ManualAddDialog(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("냉장", "냉동", "실온").forEach { loc ->
-                        FilterChip(selected = storage == loc, onClick = { storage = loc; storageTouched = true }, label = { Text(loc) })
+                        FilterChip(selected = storage == loc, onClick = { storage = loc; storageTouched = true }, label = { Text(storageLabel(loc)) })
                     }
                 }
                 CategoryChips(selected = category, onSelect = { category = it; categoryTouched = true })
@@ -302,14 +315,14 @@ fun ManualAddDialog(
                         quantity = (qtyText.toIntOrNull() ?: 1).coerceAtLeast(1),
                         purchaseDate = now,
                         expiryDate = expiry,
-                        price = priceText.toIntOrNull()?.takeIf { it > 0 }
+                        price = parseMoneyInput(priceText)
                     )
                     onAdd(item, barcode)
                 },
                 enabled = name.isNotBlank()
-            ) { Text("추가", fontWeight = FontWeight.Bold) }
+            ) { Text(t("추가"), fontWeight = FontWeight.Bold) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("취소") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(t("취소")) } }
     )
 }
 
@@ -322,7 +335,7 @@ fun EditFoodItemDialog(item: FoodItem, onDismiss: () -> Unit, onSave: (FoodItem)
     var storage by remember { mutableStateOf(item.storageType) }
     var category by remember { mutableStateOf(item.category) }
     var qtyText by remember { mutableStateOf(item.quantity.toString()) }
-    var priceText by remember { mutableStateOf(item.price?.toString() ?: "") }
+    var priceText by remember { mutableStateOf(moneyInputText(item.price)) }
     var expiry by remember { mutableStateOf(item.expiryDate) }
     var expiryScanned by remember { mutableStateOf(false) }
     var notify by remember { mutableStateOf(item.notifyEnabled) }
@@ -333,7 +346,7 @@ fun EditFoodItemDialog(item: FoodItem, onDismiss: () -> Unit, onSave: (FoodItem)
         properties = DialogProperties(usePlatformDefaultWidth = false),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        title = { Text("식재료 정보 수정", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+        title = { Text(t("식재료 정보 수정"), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -342,14 +355,14 @@ fun EditFoodItemDialog(item: FoodItem, onDismiss: () -> Unit, onSave: (FoodItem)
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("품목명") },
+                    label = { Text(t("품목명")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     colors = formFieldColors()
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    NumberField(qtyText, { qtyText = it }, "수량", Modifier.weight(1f), maxLength = 3)
-                    NumberField(priceText, { priceText = it }, "가격(원, 선택)", Modifier.weight(1.4f), maxLength = 7)
+                    NumberField(qtyText, { qtyText = it }, t("수량"), Modifier.weight(1f), maxLength = 3)
+                    MoneyField(priceText, { priceText = it }, Modifier.weight(1.4f))
                 }
                 ExpiryDateField(expiry = expiry, scanned = expiryScanned) { date, fromScan ->
                     expiry = date
@@ -357,23 +370,23 @@ fun EditFoodItemDialog(item: FoodItem, onDismiss: () -> Unit, onSave: (FoodItem)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("냉장", "냉동", "실온").forEach { loc ->
-                        FilterChip(selected = storage == loc, onClick = { storage = loc }, label = { Text(loc) })
+                        FilterChip(selected = storage == loc, onClick = { storage = loc }, label = { Text(storageLabel(loc)) })
                     }
                 }
                 CategoryChips(selected = category, onSelect = { category = it })
 
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("이 품목 알림 받기", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                        Text("끄면 기한이 다가와도 알리지 않아요", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(t("이 품목 알림 받기"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        Text(t("끄면 기한이 다가와도 알리지 않아요"), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(checked = notify, onCheckedChange = { notify = it })
                 }
                 if (item.openedDate != null) {
                     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("개봉함 (${formatDate(item.openedDate)})", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                            Text("잘못 눌렀다면 끄세요. 기한은 위 날짜에서 고쳐 주세요", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(t("개봉함 (%1\$s)", formatDate(item.openedDate)), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            Text(t("잘못 눌렀다면 끄세요. 기한은 위 날짜에서 고쳐 주세요"), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Switch(checked = opened, onCheckedChange = { opened = it })
                     }
@@ -390,16 +403,16 @@ fun EditFoodItemDialog(item: FoodItem, onDismiss: () -> Unit, onSave: (FoodItem)
                         storageType = storage,
                         quantity = (qtyText.toIntOrNull() ?: 1).coerceAtLeast(1),
                         expiryDate = newExpiry,
-                        price = priceText.toIntOrNull()?.takeIf { it > 0 },
+                        price = parseMoneyInput(priceText),
                         notifyEnabled = notify,
                         openedDate = if (opened) item.openedDate else null,
                         // 알림을 다시 켜면 "내일 다시"로 미뤄 둔 것도 풀어준다
                         snoozedUntil = if (notify && !item.notifyEnabled) null else item.snoozedUntil
                     )
                 )
-            }) { Text("저장") }
+            }) { Text(t("저장")) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("취소") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(t("취소")) } }
     )
 }
 
@@ -414,21 +427,21 @@ fun OpenFoodDialog(item: FoodItem, onDismiss: () -> Unit, onConfirm: (daysAfterO
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        title = { Text("[${item.name}] 개봉", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+        title = { Text(t("[%1\$s] 개봉", item.name), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("개봉하면 남은 기한이 짧아져요. 개봉 후 며칠 안에 드실 건가요?", fontSize = 14.sp, lineHeight = 20.sp)
-                NumberField(daysText, { daysText = it }, "개봉 후 보관 일수", Modifier.fillMaxWidth(), maxLength = 3)
+                Text(t("개봉하면 남은 기한이 짧아져요. 개봉 후 며칠 안에 드실 건가요?"), fontSize = 14.sp, lineHeight = 20.sp)
+                NumberField(daysText, { daysText = it }, t("개봉 후 보관 일수"), Modifier.fillMaxWidth(), maxLength = 3)
                 Text(
-                    if (remaining < days) "원래 기한(${remaining}일 남음)이 더 짧아서 그대로 둡니다."
-                    else "소비기한이 ${formatDate(calculateExpiryTimestamp(System.currentTimeMillis(), days))}로 바뀝니다.",
+                    if (remaining < days) t("원래 기한(%1\$s일 남음)이 더 짧아서 그대로 둡니다.", remaining)
+                    else t("소비기한이 %1\$s로 바뀝니다.", formatDate(calculateExpiryTimestamp(System.currentTimeMillis(), days))),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.primary
                 )
             }
         },
-        confirmButton = { Button(onClick = { onConfirm(days) }, enabled = daysText.isNotEmpty()) { Text("개봉했어요") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("취소") } }
+        confirmButton = { Button(onClick = { onConfirm(days) }, enabled = daysText.isNotEmpty()) { Text(t("개봉했어요")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(t("취소")) } }
     )
 }
 
@@ -441,10 +454,10 @@ fun ConsumeOrWasteDialog(item: FoodItem, onDismiss: () -> Unit, onSelect: (statu
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        title = { Text("[${item.name}] 정리", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+        title = { Text(t("[%1\$s] 정리", item.name), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("이 식재료를 어떻게 처리하셨나요? 기록과 절약 리포트에 반영됩니다.", fontSize = 14.sp)
+                Text(t("이 식재료를 어떻게 처리하셨나요? 기록과 절약 리포트에 반영됩니다."), fontSize = 14.sp)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -454,18 +467,18 @@ fun ConsumeOrWasteDialog(item: FoodItem, onDismiss: () -> Unit, onSelect: (statu
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(checked = addToShopping, onCheckedChange = null)
-                    Text("🛒 장보기 목록에 추가", fontSize = 14.sp)
+                    Text(t("🛒 장보기 목록에 추가"), fontSize = 14.sp)
                 }
             }
         },
         confirmButton = {
             Button(onClick = { onSelect("CONSUMED", addToShopping) }, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))) {
-                Text("맛있게 먹었어요 😋", fontWeight = FontWeight.Bold)
+                Text(t("맛있게 먹었어요 😋"), fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             Button(onClick = { onSelect("WASTED", addToShopping) }, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444))) {
-                Text("버렸어요 🗑️", fontWeight = FontWeight.Bold)
+                Text(t("버렸어요 🗑️"), fontWeight = FontWeight.Bold)
             }
         }
     )
@@ -490,7 +503,7 @@ fun SavingsReportDialog(archivedFoods: List<FoodItem>, onDismiss: () -> Unit, on
     val wasted = target.filter { it.status == "WASTED" }
     val total = consumed.size + wasted.size
     val rate = if (total > 0) (consumed.size.toFloat() / total * 100).toInt() else 100
-    fun sum(list: List<FoodItem>) = list.sumOf { it.price ?: ESTIMATED_PRICE_PER_ITEM }
+    fun sum(list: List<FoodItem>) = list.sumOf { it.price ?: estimatedPricePerItem() }
     val estimatedCount = target.count { it.price == null }
 
     AlertDialog(
@@ -498,19 +511,19 @@ fun SavingsReportDialog(archivedFoods: List<FoodItem>, onDismiss: () -> Unit, on
         properties = DialogProperties(usePlatformDefaultWidth = false),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        title = { Text("📊 냉장고 절약 리포트", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+        title = { Text(t("📊 냉장고 절약 리포트"), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = showMonth, onClick = { showMonth = true }, label = { Text("이번 달") })
+                    FilterChip(selected = showMonth, onClick = { showMonth = true }, label = { Text(t("이번 달")) })
                     FilterChip(selected = !showMonth, onClick = { showMonth = false }, label = { Text("전체") })
                 }
                 Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        ReportRow("맛있게 소비 😋", "${consumed.size}개 · ${formatWon(sum(consumed))}", Color(0xFF10B981))
-                        ReportRow("버린 식재료 🗑️", "${wasted.size}개 · ${formatWon(sum(wasted))}", Color(0xFFEF4444))
+                        ReportRow(t("맛있게 소비 😋"), t("%1\$s개 · %2\$s", consumed.size, formatMoney(sum(consumed))), Color(0xFF10B981))
+                        ReportRow(t("버린 식재료 🗑️"), t("%1\$s개 · %2\$s", wasted.size, formatMoney(sum(wasted))), Color(0xFFEF4444))
                         Spacer(modifier = Modifier.height(4.dp))
-                        ReportRow("소비 성공률", "${rate}%", MaterialTheme.colorScheme.primary, bold = true)
+                        ReportRow(t("소비 성공률"), "${rate}%", MaterialTheme.colorScheme.primary, bold = true)
                     }
                 }
                 Box(
@@ -520,9 +533,9 @@ fun SavingsReportDialog(archivedFoods: List<FoodItem>, onDismiss: () -> Unit, on
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        if (total == 0) "아직 정리한 식재료가 없어요"
-                        else if (wasted.isEmpty()) "🎉 버린 식재료 없이 ${formatWon(sum(consumed))}어치를 다 먹었어요!"
-                        else "💸 ${formatWon(sum(wasted))}어치를 버렸어요. 임박 알림을 활용해 보세요!",
+                        if (total == 0) t("아직 정리한 식재료가 없어요")
+                        else if (wasted.isEmpty()) t("🎉 버린 식재료 없이 %1\$s어치를 다 먹었어요!", formatMoney(sum(consumed)))
+                        else t("💸 %1\$s어치를 버렸어요. 임박 알림을 활용해 보세요!", formatMoney(sum(wasted))),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = if (wasted.isEmpty()) Color(0xFF10B981) else Color(0xFFEF4444)
@@ -530,7 +543,7 @@ fun SavingsReportDialog(archivedFoods: List<FoodItem>, onDismiss: () -> Unit, on
                 }
                 if (estimatedCount > 0) {
                     Text(
-                        "가격을 모르는 ${estimatedCount}개는 1개당 ${formatWon(ESTIMATED_PRICE_PER_ITEM)}으로 추정했어요. 영수증으로 등록하거나 수정 화면에서 가격을 넣으면 정확해져요.",
+                        t("가격을 모르는 %1\$s개는 1개당 %2\$s으로 추정했어요. 영수증으로 등록하거나 수정 화면에서 가격을 넣으면 정확해져요.", estimatedCount, formatMoney(estimatedPricePerItem())),
                         fontSize = 11.sp,
                         lineHeight = 16.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -538,8 +551,8 @@ fun SavingsReportDialog(archivedFoods: List<FoodItem>, onDismiss: () -> Unit, on
                 }
             }
         },
-        confirmButton = { Button(onClick = onDismiss) { Text("확인") } },
-        dismissButton = { TextButton(onClick = onOpenArchive) { Text("정리 기록 보기") } }
+        confirmButton = { Button(onClick = onDismiss) { Text(t("확인")) } },
+        dismissButton = { TextButton(onClick = onOpenArchive) { Text(t("정리 기록 보기")) } }
     )
 }
 
@@ -564,8 +577,8 @@ fun WelcomeDialog(onCamera: () -> Unit, onManual: () -> Unit, onDismiss: () -> U
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         title = {
             Column {
-                Text("🧊 냉장고 알리미", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
-                Text("소비기한이 다가오면 알려 드려요", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(t("🧊 냉장고 알리미"), fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+                Text(t("소비기한이 다가오면 알려 드려요"), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         text = {
@@ -573,17 +586,17 @@ fun WelcomeDialog(onCamera: () -> Unit, onManual: () -> Unit, onDismiss: () -> U
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                WelcomeRow("🧾", "영수증 찍기", "장 본 영수증을 찍으면 품목·가격을 한 번에 등록")
-                WelcomeRow("▦", "바코드 · 직접 등록", "바코드를 찍거나 이름만 적어도 기한을 추천")
-                WelcomeRow("📷", "포장지 날짜 찍기", "등록·수정 창에서 소비기한 글자를 찍으면 정확한 날짜로")
-                WelcomeRow("🔔", "알림에서 바로 정리", "기한 하루 전부터 알림의 '먹었어요' 버튼으로 끝")
+                WelcomeRow("🧾", t("영수증 찍기"), t("장 본 영수증을 찍으면 품목·가격을 한 번에 등록"))
+                WelcomeRow("▦", t("바코드 · 직접 등록"), t("바코드를 찍거나 이름만 적어도 기한을 추천"))
+                WelcomeRow("📷", t("포장지 날짜 찍기"), t("등록·수정 창에서 소비기한 글자를 찍으면 정확한 날짜로"))
+                WelcomeRow("🔔", t("알림에서 바로 정리"), t("기한 하루 전부터 알림의 '먹었어요' 버튼으로 끝"))
             }
         },
-        confirmButton = { Button(onClick = onCamera) { Text("영수증 찍기", fontWeight = FontWeight.Bold) } },
+        confirmButton = { Button(onClick = onCamera) { Text(t("영수증 찍기"), fontWeight = FontWeight.Bold) } },
         dismissButton = {
             Row {
-                TextButton(onClick = onManual) { Text("직접 등록") }
-                TextButton(onClick = onDismiss) { Text("둘러보기") }
+                TextButton(onClick = onManual) { Text(t("직접 등록")) }
+                TextButton(onClick = onDismiss) { Text(t("둘러보기")) }
             }
         }
     )
@@ -621,22 +634,22 @@ fun MergeDuplicatesDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        title = { Text("이미 있는 품목이에요", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+        title = { Text(t("이미 있는 품목이에요"), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("기한이 같은 품목이 냉장고에 있어요. 수량을 합칠까요?", fontSize = 14.sp)
+                Text(t("기한이 같은 품목이 냉장고에 있어요. 수량을 합칠까요?"), fontSize = 14.sp)
                 duplicates.take(5).forEach { (new, existing) ->
                     Text(
-                        "• ${existing.name}: ${existing.quantity}개 + ${new.quantity}개 → ${existing.quantity + new.quantity}개",
+                        t("• %1\$s: %2\$s개 + %3\$s개 → %4\$s개", existing.name, existing.quantity, new.quantity, existing.quantity + new.quantity),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
-                if (duplicates.size > 5) Text("외 ${duplicates.size - 5}개", fontSize = 12.sp)
+                if (duplicates.size > 5) Text(t("외 %1\$s개", duplicates.size - 5), fontSize = 12.sp)
             }
         },
-        confirmButton = { Button(onClick = onMerge) { Text("수량 합치기") } },
-        dismissButton = { TextButton(onClick = onSeparate) { Text("따로 추가") } }
+        confirmButton = { Button(onClick = onMerge) { Text(t("수량 합치기")) } },
+        dismissButton = { TextButton(onClick = onSeparate) { Text(t("따로 추가")) } }
     )
 }
 
@@ -661,12 +674,12 @@ fun AddOptionsSheet(
             modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("식재료 등록", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 4.dp))
-            AddOptionRow("🧾", "영수증 찍기", "장 본 품목과 가격을 한 번에", onReceiptCamera)
-            AddOptionRow("🖼️", "갤러리의 영수증 사진", "이미 찍어 둔 영수증으로", onReceiptGallery)
-            AddOptionRow("▦", "바코드로 등록", "상품 바코드를 비추면 이름·기한을 채워요", onBarcode)
-            AddOptionRow("✏️", "직접 등록", "이름만 적어도 기한을 추천해요", onManual)
-            if (onSample != null) AddOptionRow("▶", "샘플 영수증 (개발용)", "개발용 빌드에서만 보여요", onSample)
+            Text(t("식재료 등록"), fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 4.dp))
+            AddOptionRow("🧾", t("영수증 찍기"), t("장 본 품목과 가격을 한 번에"), onReceiptCamera)
+            AddOptionRow("🖼️", t("갤러리의 영수증 사진"), t("이미 찍어 둔 영수증으로"), onReceiptGallery)
+            AddOptionRow("▦", t("바코드로 등록"), t("상품 바코드를 비추면 이름·기한을 채워요"), onBarcode)
+            AddOptionRow("✏️", t("직접 등록"), t("이름만 적어도 기한을 추천해요"), onManual)
+            if (onSample != null) AddOptionRow("▶", t("샘플 영수증 (개발용)"), t("개발용 빌드에서만 보여요"), onSample)
         }
     }
 }

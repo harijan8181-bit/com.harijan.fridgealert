@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 휴대폰 설정 > 앱 > 언어에서 고를 수 있는 앱 언어 (Android 13+). 기본은 영어. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="ko" />
+    <locale android:name="es" />
+    <locale android:name="pt" />
+    <locale android:name="hi" />
+</locale-config>

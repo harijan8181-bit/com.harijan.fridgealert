@@ -1,0 +1,128 @@
+Política de Privacidade do Alerta Geladeira
+
+A Yeon Company ("nós") respeita a privacidade de todas as pessoas que usam o Alerta Geladeira (o "app"). Seguimos a Lei de Proteção de Informações Pessoais da Coreia, as Políticas do Programa para Desenvolvedores do Google Play e as leis de privacidade dos países onde o app é oferecido. Esta política se aplica apenas ao app (nome do pacote com.yeoncompany.fridgealert).
+
+■ Resumo
+· Não há cadastro nem login, e nunca pedimos seu nome, telefone ou e-mail.
+· Os alimentos, datas, preços, lista de compras e histórico que você registra ficam salvos só no seu celular e nunca são enviados aos nossos servidores. Não mantemos servidor para este app.
+· O reconhecimento de texto das fotos de cupons e embalagens e a leitura de códigos de barras são feitos no seu celular. As fotos nunca são enviadas.
+· Somente quando você procura um produto pelo código de barras, o número do código é enviado a um banco de dados público de alimentos.
+· Para manter o app gratuito, ele exibe anúncios do Google AdMob, e o Google processa informações do aparelho, como o ID de publicidade.
+· Não vendemos suas informações pessoais.
+
+
+1. Informações que tratamos e por quê
+
+a. Informações processadas e salvas só no seu celular (nunca enviadas para nós)
+· Nome, categoria, local de armazenamento, quantidade, datas de compra/validade/abertura, preço e alertas de cada alimento: para controlar a validade, enviar lembretes e montar seu relatório de desperdício.
+· Sua lista de compras, o histórico de itens consumidos/descartados, os dias de conservação aprendidos por item e os códigos de barras que você registrou com o nome do produto
+· Ajustes do app, como o horário do alerta diário
+· Widget da tela inicial: mostra os nomes dos alimentos que vão vencer; processado só no seu celular.
+
+b. Câmera e fotos
+· Fotos de cupons e embalagens: a permissão de câmera é pedida e usada só quando você toca em "Escanear cupom" ou "Embalagem". A foto fica por pouco tempo no armazenamento temporário privado do app, é usada só para o reconhecimento de texto no aparelho (Google ML Kit) e é apagada assim que ele termina.
+· Fotos da galeria: apenas a foto que você escolhe é lida para reconhecer o texto no aparelho. Ela não é copiada, guardada nem enviada.
+· Códigos de barras: usa a tela do leitor do Google Play Services; o código é reconhecido no seu celular.
+· O Google ML Kit e o Google Play Services podem enviar ao Google informações de diagnóstico anônimas, como estatísticas de uso da API, para melhorar os recursos e corrigir erros. Isso nunca inclui suas fotos nem o texto reconhecido.
+
+c. Consulta de produtos por código de barras (bancos de dados públicos externos)
+Quando você lê um código de barras para buscar um produto, apenas o número do código é enviado aos bancos de dados públicos abaixo. Nenhuma informação pessoal, como seu nome, é enviada, mas o operador pode ver seu endereço IP como parte da conexão.
+· Produtos coreanos: API pública Food Safety Korea do Ministério de Segurança de Alimentos e Medicamentos (República da Coreia)
+· Outros produtos: Open Food Facts (banco de dados público de alimentos mantido por uma associação sem fins lucrativos na França, https://world.openfoodfacts.org)
+Os resultados ficam salvos no seu celular para uso sem internet na próxima vez.
+
+d. Busca de receitas
+Ao tocar em "Buscar receitas", um site de receitas abre no navegador do seu celular com os ingredientes escolhidos (coreano: 10000recipe; outros idiomas: Pesquisa Google). A partir daí vale a política de privacidade desse site.
+
+e. Backups (arquivo CSV e backup do aparelho)
+· "Backup CSV" cria um arquivo no local que você escolher. O app não envia esse arquivo para lugar nenhum.
+· Se o backup do seu celular (backup da Conta do Google) estiver ativado, o Android pode fazer backup dos dados do app na sua Conta do Google. O Google cuida desse backup conforme a política do Android, e nós não temos acesso a ele.
+
+f. Permissões e recursos do aparelho
+· Câmera: fotos de cupons e embalagens (ver b)
+· Notificações: lembretes de alimentos que vão vencer. Os botões "Consumido / Descartado / Lembrar amanhã" são processados só no seu celular.
+· Alarmes exatos e execução ao ligar: só para enviar o lembrete diário no horário escolhido e reagendá-lo depois que o celular reinicia.
+· Internet e estado da rede: só para anúncios e consulta por código de barras. Todo o resto funciona sem internet.
+· ID de publicidade (AD_ID) e recursos de publicidade do Android (Topics, Attribution e outros do Privacy Sandbox): usados pelo SDK de anúncios do Google para exibir anúncios e medir o desempenho (seção 2).
+
+
+2. Publicidade (Google AdMob) — tratamento por terceiros e transferência internacional
+
+O app exibe anúncios em banner pelo AdMob, do Google LLC, e, nas regiões onde o consentimento é exigido (como o EEE, o Reino Unido e alguns estados dos EUA), pede o consentimento com a ferramenta do Google (UMP).
+· Informações tratadas pelo Google: ID de publicidade (AD_ID), endereço IP, informações do aparelho (modelo, versão do sistema, idioma etc.), impressões e cliques em anúncios e localização aproximada pelo IP
+· Finalidades: exibir anúncios, anúncios personalizados (quando você consentir ou permitir), medir o desempenho e evitar fraudes
+· Transferência internacional: destinatário Google LLC (EUA) / países: EUA e outros onde o Google tem data centers / quando e como: pela rede ao carregar anúncios durante o uso / retenção: conforme as políticas do Google / como recusar: ajustes de anúncios da seção 5. Mesmo recusando, todos os recursos continuam funcionando e os anúncios podem ser não personalizados.
+· Política de Privacidade do Google: https://policies.google.com/privacy
+· Como o Google usa informações de apps parceiros: https://policies.google.com/technologies/partner-sites
+
+Além da consulta por código de barras da seção 1-c (apenas o número) e desses anúncios, não compartilhamos informações pessoais com terceiros nem terceirizamos seu tratamento.
+
+
+3. Retenção e exclusão
+· Informações salvas no celular: apagadas na hora quando você as exclui no app, toca em [Configurações → Apps → Alerta Geladeira → Armazenamento → Limpar dados] ou desinstala o app. Não há cópia nos nossos servidores.
+· Fotos de cupons e embalagens: apagadas assim que o reconhecimento de texto termina.
+· Os arquivos CSV que você cria podem ser apagados por você a qualquer momento.
+· E-mails de contato: apagados sem demora depois de respondidos e guardados por no máximo um ano.
+· Informações tratadas pelo Google AdMob e pelos operadores dos bancos de códigos: mantidas pelos prazos de suas próprias políticas.
+
+
+4. Seus direitos
+Você pode pedir acesso, correção ou exclusão das suas informações pessoais, a suspensão do tratamento ou retirar o consentimento a qualquer momento. Todos os dados do app ficam no seu celular, então você mesmo pode vê-los, editá-los e apagá-los no app. Para e-mails que recebemos, fale conosco e responderemos sem demora (no prazo legal). Você nunca será prejudicado por exercer seus direitos.
+
+
+5. Ajustes de anúncios e recusa de anúncios personalizados
+· No app: altere seu consentimento a qualquer momento em "Alterar privacidade de anúncios" nos Ajustes (aparece nas regiões onde o consentimento é exigido).
+· Android: Configurações → Segurança e privacidade (ou Google) → Privacidade → Anúncios → "Excluir ID de publicidade"
+· Privacidade de anúncios do Android (Privacy Sandbox): Configurações → Segurança e privacidade → Privacidade → Privacidade de anúncios, onde é possível desativar os tópicos de anúncios e mais (os nomes variam conforme o aparelho).
+
+
+6. Privacidade de crianças
+O app não é destinado a menores de 13 anos (ou a idade definida pela lei local), e não coletamos conscientemente informações pessoais de crianças. Se souber que recebemos informações de uma criança, fale conosco e as apagaremos imediatamente.
+
+
+7. Segurança
+· O app foi projetado para não guardar informações pessoais nos nossos servidores.
+· Os dados do app ficam no armazenamento privado dele, que outros apps não acessam.
+· O tráfego de anúncios e da consulta de códigos é criptografado (HTTPS).
+
+
+8. Contato
+· Empresa: Yeon Company
+· Encarregado de privacidade: Responsável pela privacidade
+· E-mail: contact@yeoncompany.com
+· Site: https://www.yeoncompany.com
+
+
+9. Informações adicionais por país ou região
+
+a. Estados Unidos (Califórnia e outros estados com leis de privacidade)
+· Categorias coletadas nos últimos 12 meses: identificadores (ID de publicidade, endereço IP), atividade de internet ou rede (impressões e cliques em anúncios) e localização aproximada pelo IP. A origem é o seu aparelho, e essas informações são divulgadas ao Google para os fins de publicidade da seção 2.
+· Não vendemos informações pessoais por dinheiro. Porém, o uso do ID de publicidade para anúncios personalizados pode ser considerado "compartilhamento" ou "publicidade direcionada" em algumas leis estaduais, e você pode recusar a qualquer momento como descrito na seção 5.
+· Você tem direito de saber, excluir e corrigir, e de recusar venda, compartilhamento e publicidade direcionada, sem discriminação. Pode usar um agente autorizado. Responderemos em até 45 dias.
+· Não vendemos nem compartilhamos conscientemente informações pessoais de menores de 16 anos.
+
+b. Espaço Econômico Europeu, Reino Unido e Suíça
+· Bases legais: consentimento (formulário exibido ao abrir o app) para anúncios personalizados e certos identificadores; legítimo interesse para anúncios não personalizados e prevenção de fraudes; sua solicitação para consultas de códigos e respostas a contatos.
+· Você tem direitos de acesso, retificação, apagamento, limitação, oposição, portabilidade e retirada do consentimento, e pode reclamar à autoridade de controle do seu país.
+
+c. Brasil (LGPD)
+· Controlador: Yeon Company, contact@yeoncompany.com
+· Bases legais: consentimento (anúncios personalizados), legítimo interesse (recursos do app e anúncios não personalizados) e tratamento a pedido do titular (consultas de códigos, respostas a contatos)
+· Você pode solicitar confirmação da existência de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre com quem os dados são compartilhados e sobre as consequências de negar o consentimento, além de revogá-lo, e pode peticionar à Autoridade Nacional de Proteção de Dados (ANPD).
+· Informações de anúncios podem ser transferidas para fora do Brasil pelo Google, e números de código de barras pelo Open Food Facts.
+
+d. México
+· Responsável: Yeon Company, contact@yeoncompany.com
+· Você tem direitos ARCO (acesso, retificação, cancelamento e oposição) e pode revogar o consentimento. Envie por e-mail seu nome (ou apelido) e o pedido, e responderemos no prazo legal. Também é possível reclamar à autoridade mexicana de proteção de dados.
+
+e. Índia (Lei de Proteção de Dados Pessoais Digitais, 2023)
+· Fiduciário de dados: Yeon Company
+· Você pode pedir um resumo do tratamento, correção e exclusão, atendimento de reclamações e indicar um representante.
+· Atendimento de reclamações: Responsável pela privacidade, contact@yeoncompany.com. Se não ficar satisfeito com o resultado, pode reclamar ao Conselho de Proteção de Dados da Índia.
+
+
+10. Alterações nesta política
+Se esta política mudar, avisaremos nesta página e nas notas de atualização do app pelo menos 7 dias antes de entrar em vigor (30 dias para mudanças importantes desfavoráveis a você).
+
+Publicada em: 24 de outubro de 2026
+Vigente desde: 24 de outubro de 2026

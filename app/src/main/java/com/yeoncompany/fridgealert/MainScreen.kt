@@ -116,7 +116,7 @@ fun MainFridgeScreen(
     fun showUndo(message: String, items: List<FoodItem>) {
         coroutineScope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()
-            val result = snackbarHostState.showSnackbar(message, actionLabel = "되돌리기", duration = SnackbarDuration.Long)
+            val result = snackbarHostState.showSnackbar(message, actionLabel = t("되돌리기"), duration = SnackbarDuration.Long)
             if (result == SnackbarResult.ActionPerformed) viewModel.restoreFoods(items)
         }
     }
@@ -171,7 +171,7 @@ fun MainFridgeScreen(
             val dups = viewModel.findDuplicates(items)
             if (dups.isEmpty()) {
                 viewModel.addFoodItems(items)
-                Toast.makeText(context, "${items.size}개 품목을 등록했어요", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, t("%1\$s개 품목을 등록했어요", items.size), Toast.LENGTH_SHORT).show()
             } else {
                 pendingAdd = items to dups
             }
@@ -189,7 +189,7 @@ fun MainFridgeScreen(
             } catch (e: Exception) {
                 isOcrLoading = false
                 onFinished()
-                Toast.makeText(context, "이미지 로드 실패: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, t("이미지 로드 실패: %1\$s", e.message), Toast.LENGTH_SHORT).show()
                 return@launch
             }
             val recognizer = TextRecognition.getClient(KoreanTextRecognizerOptions.Builder().build())
@@ -203,7 +203,7 @@ fun MainFridgeScreen(
                     isOcrLoading = false
                     val parseResult = ReceiptParser.parse(visionText.text)
                     if (parseResult.items.isEmpty()) {
-                        Toast.makeText(context, "식재료를 찾지 못했습니다. 직접 등록을 이용해 주세요.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, t("식재료를 찾지 못했습니다. 직접 등록을 이용해 주세요."), Toast.LENGTH_SHORT).show()
                     } else {
                         detectedPurchaseDate = parseResult.purchaseDateMillis
                         scannedItems.clear()
@@ -223,7 +223,7 @@ fun MainFridgeScreen(
                 }
                 .addOnFailureListener { e ->
                     isOcrLoading = false
-                    Toast.makeText(context, "OCR 실패: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, t("OCR 실패: %1\$s", e.localizedMessage), Toast.LENGTH_SHORT).show()
                 }
         }
     }
@@ -249,10 +249,10 @@ fun MainFridgeScreen(
                 tempCameraImageUri = uri
                 highResCameraLauncher.launch(uri)
             } catch (e: Exception) {
-                Toast.makeText(context, "카메라 초기화 실패: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, t("카메라 초기화 실패: %1\$s", e.message), Toast.LENGTH_SHORT).show()
             }
         } else {
-            Toast.makeText(context, "카메라 권한이 필요합니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, t("카메라 권한이 필요합니다."), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -266,7 +266,7 @@ fun MainFridgeScreen(
                 tempCameraImageUri = uri
                 highResCameraLauncher.launch(uri)
             } catch (e: Exception) {
-                Toast.makeText(context, "카메라 준비 실패: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, t("카메라 준비 실패: %1\$s", e.message), Toast.LENGTH_SHORT).show()
             }
         } else {
             permissionLauncher.launch(permissions.toTypedArray())
@@ -281,7 +281,7 @@ fun MainFridgeScreen(
         uri?.let {
             coroutineScope.launch {
                 val ok = viewModel.exportToCsv(context, it)
-                Toast.makeText(context, if (ok) "CSV 백업 완료!" else "백업 실패", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, if (ok) t("CSV 백업 완료!") else t("백업 실패"), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -291,9 +291,9 @@ fun MainFridgeScreen(
             coroutineScope.launch {
                 val count = viewModel.importFromCsv(context, it)
                 if (count >= 0) {
-                    Toast.makeText(context, "${count}개 식재료 복원 성공!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, t("%1\$s개 식재료 복원 성공!", count), Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(context, "복원 실패", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, t("복원 실패"), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -340,7 +340,7 @@ fun MainFridgeScreen(
                 ExtendedFloatingActionButton(
                     onClick = { showAddSheet = true },
                     icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                    text = { Text("등록", fontWeight = FontWeight.Bold) },
+                    text = { Text(t("등록"), fontWeight = FontWeight.Bold) },
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = Color.White
                 )
@@ -412,7 +412,7 @@ fun MainFridgeScreen(
                             try {
                                 context.startActivity(intent)
                             } catch (_: android.content.ActivityNotFoundException) {
-                                Toast.makeText(context, "휴대폰 설정 > 앱 > 냉장고 알리미에서 알림을 허용해 주세요.", Toast.LENGTH_LONG).show()
+                                Toast.makeText(context, t("휴대폰 설정 > 앱 > 냉장고 알리미에서 알림을 허용해 주세요."), Toast.LENGTH_LONG).show()
                             }
                         }
                     )
@@ -426,14 +426,14 @@ fun MainFridgeScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "🚨 오늘 챙길 식재료",
+                            text = t("🚨 오늘 챙길 식재료"),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
                         )
                         Text(
-                            text = "전체보기 ›",
+                            text = t("전체보기 ›"),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
@@ -454,7 +454,7 @@ fun MainFridgeScreen(
                         onSettle = { targetFoodForStatus = it },
                         onWasteAllExpired = { list ->
                             viewModel.markAllStatus(list, "WASTED")
-                            showUndo("${list.size}개를 '버렸어요'로 정리했어요", list)
+                            showUndo(t("%1\$s개를 '버렸어요'로 정리했어요", list.size), list)
                         }
                     )
                 }
@@ -492,7 +492,7 @@ fun MainFridgeScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-                        Text("영수증 글자를 읽는 중…", color = Color.White, fontSize = 14.sp)
+                        Text(t("영수증 글자를 읽는 중…"), color = Color.White, fontSize = 14.sp)
                     }
                 }
             }
@@ -508,7 +508,7 @@ fun MainFridgeScreen(
             onDelete = { food -> pendingDeleteFood = food },
             onRestore = { food ->
                 viewModel.restoreFoods(listOf(food))
-                Toast.makeText(context, "${food.name}을(를) 냉장고로 되돌렸어요", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, t("%1\$s을(를) 냉장고로 되돌렸어요", food.name), Toast.LENGTH_SHORT).show()
             }
         )
     }
@@ -586,7 +586,10 @@ fun MainFridgeScreen(
             onSelect = { status, addToShopping ->
                 viewModel.markFoodStatus(target, status, addToShopping)
                 targetFoodForStatus = null
-                showUndo("${target.name}: " + (if (status == "CONSUMED") "먹었어요" else "버렸어요") + "로 정리했어요", listOf(target))
+                showUndo(
+                    if (status == "CONSUMED") t("%1\$s: 먹었어요로 정리했어요", target.name) else t("%1\$s: 버렸어요로 정리했어요", target.name),
+                    listOf(target)
+                )
             }
         )
     }
@@ -621,12 +624,12 @@ fun MainFridgeScreen(
             duplicates = dups,
             onMerge = {
                 viewModel.addFoodItems(items, dups, merge = true)
-                Toast.makeText(context, "${dups.size}개는 기존 품목에 합쳤어요", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, t("%1\$s개는 기존 품목에 합쳤어요", dups.size), Toast.LENGTH_SHORT).show()
                 pendingAdd = null
             },
             onSeparate = {
                 viewModel.addFoodItems(items)
-                Toast.makeText(context, "${items.size}개 품목을 등록했어요", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, t("%1\$s개 품목을 등록했어요", items.size), Toast.LENGTH_SHORT).show()
                 pendingAdd = null
             },
             onDismiss = { pendingAdd = null }
@@ -659,13 +662,13 @@ fun MainFridgeScreen(
         RecipeRecommendationDialog(
             urgentFoods = recipeFoods,
             onDismiss = { showRecipeDialog = false },
-            onSearch = { query ->
-                val encoded = URLEncoder.encode(query, "UTF-8")
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://m.10000recipe.com/recipe/list.html?q=$encoded"))
+            onSearch = { ingredients ->
+                // 한국어는 만개의레시피, 그 밖의 언어는 그 언어로 구글 레시피 검색
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(recipeSearchUrl(ingredients)))
                 try {
                     context.startActivity(intent)
                 } catch (_: android.content.ActivityNotFoundException) {
-                    Toast.makeText(context, "웹 브라우저를 열 수 없습니다.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, t("웹 브라우저를 열 수 없습니다."), Toast.LENGTH_SHORT).show()
                 }
                 showRecipeDialog = false
             }
@@ -695,7 +698,7 @@ fun MainFridgeScreen(
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                     ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
                 ) {
-                    Toast.makeText(context, "알림 권한이 꺼져 있습니다. 휴대폰 설정 > 앱 > 냉장고 알리미에서 허용해 주세요.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, t("알림 권한이 꺼져 있습니다. 휴대폰 설정 > 앱 > 냉장고 알리미에서 허용해 주세요."), Toast.LENGTH_LONG).show()
                 } else {
                     viewModel.triggerTestNotification(context)
                 }
@@ -710,7 +713,7 @@ fun MainFridgeScreen(
                             Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${context.packageName}"))
                         )
                     } catch (_: android.content.ActivityNotFoundException) {
-                        Toast.makeText(context, "휴대폰 설정 > 앱 > 냉장고 알리미 > 알람 및 리마인더에서 허용해 주세요.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, t("휴대폰 설정 > 앱 > 냉장고 알리미 > 알람 및 리마인더에서 허용해 주세요."), Toast.LENGTH_LONG).show()
                     }
                 }
             },

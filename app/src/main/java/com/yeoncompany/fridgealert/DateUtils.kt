@@ -57,7 +57,3 @@ fun calculateElapsedDays(purchaseMillis: Long): Long {
     return (diff / (24 * 60 * 60 * 1000L)).coerceAtLeast(0)
 }
 
-fun formatDate(timestamp: Long): String {
-    val sdf = SimpleDateFormat("yyyy.MM.dd", Locale.KOREA)
-    return sdf.format(Date(timestamp))
-}

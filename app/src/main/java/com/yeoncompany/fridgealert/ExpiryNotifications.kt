@@ -31,8 +31,8 @@ private const val MAX_ITEM_NOTIFICATIONS = 5
 
 fun createNotificationChannel(context: Context) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        val name = "냉장고 소비기한 알림"
-        val descriptionText = "소비기한 임박 및 당일 만료 식품을 안내합니다."
+        val name = t("냉장고 소비기한 알림")
+        val descriptionText = t("소비기한 임박 및 당일 만료 식품을 안내합니다.")
         val importance = NotificationManager.IMPORTANCE_HIGH
         val channel = NotificationChannel(NOTIFICATION_CHANNEL_ID, name, importance).apply {
             description = descriptionText
@@ -65,14 +65,14 @@ class ExpiryCheckWorker(
             val rest = critical.drop(MAX_ITEM_NOTIFICATIONS) + soon
             if (rest.isNotEmpty() || individual.size > 1) {
                 val message = if (rest.isEmpty()) {
-                    "오늘 정리할 식재료 ${individual.size}개"
+                    t("오늘 정리할 식재료 %1\$s개", individual.size)
                 } else {
-                    "⚠️ 곧 만료: " + rest.take(3).joinToString(", ") { "${it.name}(${dDayLabel(it.expiryDate)})" } +
-                            if (rest.size > 3) " 외 ${rest.size - 3}건" else ""
+                    t("⚠️ 곧 만료: ") + rest.take(3).joinToString(", ") { "${it.name}(${dDayLabel(it.expiryDate)})" } +
+                            if (rest.size > 3) t(" 외 %1\$s건", rest.size - 3) else ""
                 }
-                sendNotification(context, "냉장고 소비기한 알림", message, asGroupSummary = individual.isNotEmpty())
+                sendNotification(context, t("냉장고 소비기한 알림"), message, asGroupSummary = individual.isNotEmpty())
             } else if (individual.isEmpty() && inputData.getBoolean(KEY_TEST, false)) {
-                sendNotification(context, "소비기한 알리미 테스트", "곧 만료되는 식재료가 없어요. (보관 중 ${foods.size}개)")
+                sendNotification(context, t("소비기한 알리미 테스트"), t("곧 만료되는 식재료가 없어요. (보관 중 %1\$s개)", foods.size))
             }
             Result.success()
         } catch (_: Exception) {
@@ -102,7 +102,7 @@ class ExpiryCheckWorker(
             val d = calculateDDay(expiry)
             return when {
                 d < 0 -> "D+${-d}"
-                d == 0L -> "오늘"
+                d == 0L -> t("오늘")
                 else -> "D-$d"
             }
         }
@@ -127,11 +127,11 @@ class ExpiryCheckWorker(
             if (!canNotify(context)) return
             val d = calculateDDay(food.expiryDate)
             val title = when {
-                d < 0 -> "🚨 ${food.name} 기한이 ${-d}일 지났어요"
-                d == 0L -> "⏰ ${food.name} 오늘까지예요"
-                else -> "⚠️ ${food.name} 내일까지예요"
+                d < 0 -> t("🚨 %1\$s 기한이 %2\$s일 지났어요", food.name, -d)
+                d == 0L -> t("⏰ %1\$s 오늘까지예요", food.name)
+                else -> t("⚠️ %1\$s 내일까지예요", food.name)
             }
-            val text = "${food.storageType} · ${food.quantity}개 · 소비기한 ${formatDate(food.expiryDate)}"
+            val text = t("%1\$s · %2\$s개 · 소비기한 %3\$s", storageLabel(food.storageType), food.quantity, formatDate(food.expiryDate))
 
             fun action(label: String, action: String, slot: Int) = NotificationCompat.Action(
                 0, label,
@@ -154,9 +154,9 @@ class ExpiryCheckWorker(
                 .setContentIntent(openAppIntent(context))
                 .setAutoCancel(true)
                 .setGroup(GROUP_KEY)
-                .addAction(action("먹었어요 😋", NotificationActionReceiver.ACTION_CONSUMED, 0))
-                .addAction(action("버렸어요", NotificationActionReceiver.ACTION_WASTED, 1))
-                .addAction(action("내일 다시", NotificationActionReceiver.ACTION_SNOOZE, 2))
+                .addAction(action(t("먹었어요 😋"), NotificationActionReceiver.ACTION_CONSUMED, 0))
+                .addAction(action(t("버렸어요"), NotificationActionReceiver.ACTION_WASTED, 1))
+                .addAction(action(t("내일 다시"), NotificationActionReceiver.ACTION_SNOOZE, 2))
             NotificationManagerCompat.from(context).notify(itemNotificationId(food.id), builder.build())
         }
     }

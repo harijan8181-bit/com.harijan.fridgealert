@@ -27,4 +27,14 @@ class BarcodeLookupTest {
         assertEquals(730, BarcodeLookup.daysFromText("2년"))
         assertNull(BarcodeLookup.daysFromText("별도 표기"))
     }
+
+    @Test
+    fun `해외 상품은 Open Food Facts 응답에서 이름과 분류를 읽는다`() {
+        val json = """{"code":"7501020500017","product":{"product_name":"Leche Entera","product_name_es":"Leche Entera Lala",
+            "categories_tags":["en:dairies","en:milks"]},"status":1}"""
+        val r = parseOpenFoodFacts(json, "es")!!
+        assertEquals("Leche Entera Lala", r.name)
+        assertEquals("유제품", r.category)
+        assertNull(parseOpenFoodFacts("""{"status":0}""", "en"))
+    }
 }

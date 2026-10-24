@@ -98,14 +98,14 @@ fun FridgeHeader(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column {
             Text(
-                text = "스마트 소비기한 매니저 🧊",
+                text = t("스마트 소비기한 매니저 🧊"),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = "내 냉장고 관리",
+                text = t("내 냉장고 관리"),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -117,12 +117,12 @@ fun FridgeHeader(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            HeaderIconButton(icon = Icons.Default.Search, onClick = onSearchClick, contentDescription = "검색")
-            HeaderIconButton(icon = Icons.Default.Kitchen, onClick = onStoredFoodsClick, contentDescription = "내용물")
-            HeaderIconButton(icon = Icons.Default.ShoppingCart, onClick = onShoppingClick, contentDescription = "장보기")
-            HeaderIconButton(icon = Icons.Default.Restaurant, onClick = onRecipeClick, contentDescription = "레시피")
-            HeaderIconButton(icon = Icons.Default.BarChart, onClick = onReportClick, contentDescription = "리포트")
-            HeaderIconButton(icon = Icons.Default.Settings, onClick = onSettingsClick, contentDescription = "설정")
+            HeaderIconButton(icon = Icons.Default.Search, onClick = onSearchClick, contentDescription = t("검색"))
+            HeaderIconButton(icon = Icons.Default.Kitchen, onClick = onStoredFoodsClick, contentDescription = t("내용물"))
+            HeaderIconButton(icon = Icons.Default.ShoppingCart, onClick = onShoppingClick, contentDescription = t("장보기"))
+            HeaderIconButton(icon = Icons.Default.Restaurant, onClick = onRecipeClick, contentDescription = t("레시피"))
+            HeaderIconButton(icon = Icons.Default.BarChart, onClick = onReportClick, contentDescription = t("리포트"))
+            HeaderIconButton(icon = Icons.Default.Settings, onClick = onSettingsClick, contentDescription = t("설정"))
         }
     }
 }
@@ -199,7 +199,7 @@ fun FridgeHeroCard(
                         .padding(horizontal = 10.dp, vertical = 5.dp)
                 ) {
                     Text(
-                        text = if (urgentCount > 0) "⚠️ 소비 임박 ${urgentCount}건" else "✨ 모든 식재료 안전",
+                        text = if (urgentCount > 0) t("⚠️ 소비 임박 %1\$s건", urgentCount) else t("✨ 모든 식재료 안전"),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = Color.White,
@@ -212,7 +212,7 @@ fun FridgeHeroCard(
                 if (notificationsOn) {
                     // 글씨가 커서 자리가 모자라면 줄임표로 (한 줄 유지)
                     Text(
-                        text = "🔔 매일 $alertTimeLabel 알림",
+                        text = t("🔔 매일 %1\$s 알림", alertTimeLabel),
                         fontSize = 12.sp,
                         color = Color.White.copy(alpha = 0.75f),
                         maxLines = 1,
@@ -230,7 +230,7 @@ fun FridgeHeroCard(
                             .padding(horizontal = 10.dp, vertical = 5.dp)
                     ) {
                         Text(
-                            text = "🔕 알림 꺼짐 · 켜기",
+                            text = t("🔕 알림 꺼짐 · 켜기"),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Color.White,
@@ -243,7 +243,7 @@ fun FridgeHeroCard(
 
             Column {
                 Text(
-                    text = "기한이 여유 있는 식재료",
+                    text = t("기한이 여유 있는 식재료"),
                     fontSize = 14.sp,
                     color = Color.White.copy(alpha = 0.85f)
                 )
@@ -304,24 +304,24 @@ fun FridgeStatGrid(
             onClick = onActiveClick,
             icon = Icons.Default.Kitchen,
             iconTint = Color(0xFF10B981),
-            title = "보관 중",
-            value = "${activeCount}개"
+            title = t("보관 중"),
+            value = t("%1\$s개", activeCount)
         )
         InteractiveCard(
             modifier = Modifier.weight(1f).fillMaxHeight(),
             onClick = onUrgentClick,
             icon = Icons.Default.Warning,
             iconTint = if (urgentCount > 0) Color(0xFFEF4444) else Color(0xFFF59E0B),
-            title = "임박",
-            value = "${urgentCount}개"
+            title = t("임박"),
+            value = t("%1\$s개", urgentCount)
         )
         InteractiveCard(
             modifier = Modifier.weight(1f).fillMaxHeight(),
             onClick = onShoppingClick,
             icon = Icons.Default.ShoppingCart,
             iconTint = Color(0xFF6366F1),
-            title = "장보기",
-            value = "${shoppingCount}개"
+            title = t("장보기"),
+            value = t("%1\$s개", shoppingCount)
         )
     }
 }
@@ -349,13 +349,13 @@ fun RecipeBanner(urgentFoods: List<FoodItem>, onClick: () -> Unit) {
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "오늘 뭐 해먹지? (냉장고 파먹기)",
+                        text = t("오늘 뭐 해먹지? (냉장고 파먹기)"),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = if (isSystemInDarkTheme()) Color(0xFFFBBF24) else Color(0xFFB45309)
                     )
                     Text(
-                        text = "[$sampleIngredients] 조합 레시피 보러가기",
+                        text = t("[%1\$s] 조합 레시피 보러가기", sampleIngredients),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -398,11 +398,11 @@ fun FoodItemCard(
     }
 
     val badgeText = when {
-        food.status == "CONSUMED" -> "소비완료 😋"
-        food.status == "WASTED" -> "폐기 🗑️"
-        dDay < 0 -> "D+${-dDay} 만료"
-        dDay == 0L -> "D-Day 오늘"
-        else -> "D-${dDay} (${dDay}일 남음)"
+        food.status == "CONSUMED" -> t("소비완료 😋")
+        food.status == "WASTED" -> t("폐기 🗑️")
+        dDay < 0 -> t("D+%1\$s 만료", -dDay)
+        dDay == 0L -> t("D-Day 오늘")
+        else -> t("D-%1\$s (%2\$s일 남음)", dDay, dDay)
     }
 
     Surface(
@@ -436,7 +436,7 @@ fun FoodItemCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.CheckCircle,
-                            contentDescription = "${food.name} 정리하기 (먹었어요 또는 버렸어요)",
+                            contentDescription = t("%1\$s 정리하기 (먹었어요 또는 버렸어요)", food.name),
                             tint = if (isArchived) badgeColor else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
                         )
@@ -454,8 +454,8 @@ fun FoodItemCard(
                             textDecoration = if (isArchived) TextDecoration.LineThrough else TextDecoration.None
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            SmallTag(food.storageType, MaterialTheme.colorScheme.primary, bold = true)
-                            SmallTag(food.category, MaterialTheme.colorScheme.onSurfaceVariant)
+                            SmallTag(storageLabel(food.storageType), MaterialTheme.colorScheme.primary, bold = true)
+                            SmallTag(categoryName(food.category), MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -487,17 +487,17 @@ fun FoodItemCard(
                 ) {
                     Column {
                         if (food.openedDate != null) {
-                            Text(text = "🔓 개봉일", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(text = t("🔓 개봉일"), fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(
-                                text = "${formatDate(food.openedDate)} (개봉 ${calculateElapsedDays(food.openedDate)}일째)",
+                                text = t("%1\$s (개봉 %2\$s일째)", formatDate(food.openedDate), calculateElapsedDays(food.openedDate)),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         } else {
-                            Text(text = "📅 등록/구매일", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(text = t("📅 등록/구매일"), fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(
-                                text = "${formatDate(food.purchaseDate)} (${elapsedDays}일째 보관)",
+                                text = t("%1\$s (%2\$s일째 보관)", formatDate(food.purchaseDate), elapsedDays),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -506,7 +506,7 @@ fun FoodItemCard(
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
-                            text = if (food.notifyEnabled) "⏳ 소비기한 만료" else "🔕 알림 끔 · 소비기한",
+                            text = if (food.notifyEnabled) t("⏳ 소비기한 만료") else t("🔕 알림 끔 · 소비기한"),
                             fontSize = 10.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -535,17 +535,17 @@ fun FoodItemCard(
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .padding(horizontal = 4.dp, vertical = 2.dp)
                 ) {
-                    IconButton(onClick = onDecreaseQty, modifier = Modifier.size(40.dp).semantics { contentDescription = "${food.name} 수량 줄이기" }) {
+                    IconButton(onClick = onDecreaseQty, modifier = Modifier.size(40.dp).semantics { contentDescription = t("%1\$s 수량 줄이기", food.name) }) {
                         Text("-", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                     }
                     Text(
-                        text = "${food.quantity}개",
+                        text = t("%1\$s개", food.quantity),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(horizontal = 6.dp)
                     )
-                    IconButton(onClick = onIncreaseQty, modifier = Modifier.size(40.dp).semantics { contentDescription = "${food.name} 수량 늘리기" }) {
+                    IconButton(onClick = onIncreaseQty, modifier = Modifier.size(40.dp).semantics { contentDescription = t("%1\$s 수량 늘리기", food.name) }) {
                         Text("+", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                     }
                 }
@@ -554,14 +554,14 @@ fun FoodItemCard(
                     // 냉동은 개봉해도 기한이 크게 줄지 않고, 이미 지난 품목은 개봉할 의미가 없어 버튼을 숨긴다
                     if (!isArchived && food.openedDate == null && food.storageType != "냉동" && dDay >= 0) {
                         TextButton(onClick = onOpen, contentPadding = PaddingValues(horizontal = 10.dp)) {
-                            Text("🔓 개봉", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(t("🔓 개봉"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                     IconButton(onClick = onEdit, modifier = Modifier.size(40.dp)) {
-                        Icon(Icons.Default.Edit, contentDescription = "${food.name} 수정", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Edit, contentDescription = t("%1\$s 수정", food.name), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                     }
                     IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
-                        Icon(Icons.Default.Delete, contentDescription = "${food.name} 삭제", tint = Color(0xFFEF4444).copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Delete, contentDescription = t("%1\$s 삭제", food.name), tint = Color(0xFFEF4444).copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -632,8 +632,8 @@ fun InteractiveCard(
 // ==========================================
 // 9. 하단 광고 독 — 화면 폭에 맞춘 적응형 배너 (높이를 미리 알아서 화면이 밀리지 않음)
 // ==========================================
-// 출시 전 실제 광고 단위 ID로 교체
-private const val BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"
+// 디버그는 테스트 ID, 출시 빌드는 실제 ID (app/build.gradle.kts에서 나눔)
+private val BANNER_AD_UNIT_ID = BuildConfig.BANNER_AD_UNIT_ID
 
 @Composable
 fun ZeroShiftAdmobContainer(canRequestAds: Boolean) {

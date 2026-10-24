@@ -6,6 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Calendar
+import java.util.Locale
 
 class ReceiptParserTest {
     private fun ymd(millis: Long): String {
@@ -31,7 +32,8 @@ class ReceiptParserTest {
             찌개용 두부 300g 1,450원 1개
             신선란 30구     6,980원 1개
             배추 1통 3,000원 1개
-            """.trimIndent()
+            """.trimIndent(),
+            Locale.KOREA
         )
         assertEquals(listOf("서울우유", "찌개용 두부", "신선란", "배추"), r.items.map { it.name })
         assertEquals(2, r.items[0].quantity)
@@ -46,7 +48,8 @@ class ReceiptParserTest {
             홈플러스 강남점
             GS25 역삼역점
             이마트 피코크 짜장 3,980원 1개
-            """.trimIndent()
+            """.trimIndent(),
+            Locale.KOREA
         )
         assertEquals(listOf("이마트 피코크 짜장"), r.items.map { it.name })
     }
@@ -63,8 +66,8 @@ class ReceiptParserTest {
     @Test
     fun `미래 날짜와 전화번호는 구매일로 쓰지 않는다`() {
         val today = ymd(System.currentTimeMillis())
-        assertEquals(today, ymd(ReceiptParser.parse("2099-01-01\n우유 1,000원").purchaseDateMillis))
-        assertEquals(today, ymd(ReceiptParser.parse("TEL 02-123-4567\n우유 1,000원").purchaseDateMillis))
+        assertEquals(today, ymd(ReceiptParser.parse("2099-01-01\n우유 1,000원", Locale.KOREA).purchaseDateMillis))
+        assertEquals(today, ymd(ReceiptParser.parse("TEL 02-123-4567\n우유 1,000원", Locale.KOREA).purchaseDateMillis))
     }
 
     @Test
