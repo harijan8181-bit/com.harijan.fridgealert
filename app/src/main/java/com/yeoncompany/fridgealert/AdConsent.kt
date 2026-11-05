@@ -26,9 +26,6 @@ object AdConsent {
             onReady(info.canRequestAds(), required)
         }
 
-        // 지난 실행에서 이미 동의를 받았으면 바로 광고 준비
-        if (info.canRequestAds()) initAds(activity)
-
         info.requestConsentInfoUpdate(
             activity, params,
             {
@@ -43,6 +40,9 @@ object AdConsent {
                 finish()
             }
         )
+        // Google 권장 순서: 갱신을 '요청한 뒤'에 확인해야 지난 실행의 동의 상태가 읽힌다.
+        // 이미 동의를 받았다면 서버 응답을 기다리지 않고 바로 광고를 시작한다 (중복 시작은 막혀 있음)
+        if (info.canRequestAds()) initAds(activity)
     }
 
     fun showPrivacyOptions(activity: Activity, onDone: () -> Unit) {
