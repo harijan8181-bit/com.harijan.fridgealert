@@ -31,10 +31,6 @@ class MainActivity : ComponentActivity() {
         }
 
         createNotificationChannel(this)
-        AdConsent.gather(this) { canRequest, privacyRequired ->
-            canRequestAds.value = canRequest
-            privacyOptionsRequired.value = privacyRequired
-        }
 
         setContent {
             PremiumAdaptiveTheme {
@@ -47,6 +43,11 @@ class MainActivity : ComponentActivity() {
                     } else null
                 )
             }
+        }
+        // 반드시 setContent 뒤에: 앞에 두면 다른 스레드와 창 만들기가 겹쳐 켤 때 가끔 꺼진다
+        AdConsent.gather(this) { canRequest, privacyRequired ->
+            canRequestAds.value = canRequest
+            privacyOptionsRequired.value = privacyRequired
         }
     }
 
